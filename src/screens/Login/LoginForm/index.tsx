@@ -22,6 +22,16 @@ export const LoginForm = () => {
                 name="email"
                 label="Email"
                 placeholder="mail@exemplo.com"
+                leftIconName="mail-outline"
+            />
+
+            <Input 
+                control={control}
+                name="password"
+                label="Senha"
+                placeholder="Sua senha"
+                leftIconName="lock-outline"
+                secureTextEntry
             />
         </>
     )
