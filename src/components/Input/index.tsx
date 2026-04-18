@@ -4,6 +4,7 @@ import clsx from 'clsx'
 import React, { useRef, useState } from "react"
 import { Control, Controller, FieldValues, Path } from "react-hook-form"
 import { Text, TextInput, TextInputProps, TouchableOpacity, View } from "react-native"
+import { ErrorMessage } from "../ErrorMessage"
 
 interface InputParams<T extends FieldValues> extends TextInputProps {
     control: Control<T>
@@ -36,7 +37,7 @@ export const Input = <T extends FieldValues>({
         <Controller
             control={control}
             name={name}
-            render={({ field: { onChange, value } }) => {
+            render={({ field: { onChange, value }, fieldState: { error } }) => {
                 return (<View className="w-full mt-4">
                     {label && (
                         <Text className={clsx("mb-2 mt-3 text-base", isFocused ? "text-accent-brand" : "text-gray-600")}>
@@ -75,8 +76,10 @@ export const Input = <T extends FieldValues>({
                                 />
                             </TouchableOpacity>
                         )}
-
                     </TouchableOpacity>
+                    {error &&
+                        <ErrorMessage>{error.message}</ErrorMessage>
+                    }
                 </View >
                 )
             }}
