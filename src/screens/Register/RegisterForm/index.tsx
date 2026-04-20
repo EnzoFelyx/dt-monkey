@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form"
 import { Text, View } from "react-native"
 import { schema } from "./schema"
 
-interface formRegisterParam {
+export interface FormsRegisterParam {
     email: string
     name: string
     password: string
@@ -20,7 +20,7 @@ export const RegisterForm = () => {
         control,
         handleSubmit,
         formState: { isSubmitting }
-    } = useForm<formRegisterParam>({
+    } = useForm<FormsRegisterParam>({
         defaultValues: {
             confirmPassword: "",
             password: "",

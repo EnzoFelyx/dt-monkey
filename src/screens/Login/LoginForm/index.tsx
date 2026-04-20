@@ -39,7 +39,7 @@ export const LoginForm = () => {
                 control={control}
                 name="email"
                 label="Email"
-                placeholder="mail@exemplo.com"
+                placeholder="mail@example.com"
                 leftIconName="mail-outline"
             />
 
