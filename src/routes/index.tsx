@@ -1,25 +1,26 @@
+import { useAuthContext } from "@/context/auth.context";
 import { NavigationContainer } from "@react-navigation/native";
-import { useCallback, useState } from "react";
-import { PublicRoutes } from "./PublicRoutes";
+import { useCallback } from "react";
+import { SystemBars } from "react-native-edge-to-edge";
 import { PrivateRoutes } from "./PrivateRoutes";
-import { SystemBars } from "react-native-edge-to-edge"
+import { PublicRoutes } from "./PublicRoutes";
 
 const NavigationRoutes = () => {
 
-    const [user, setUser] = useState(undefined)
+    const { token, user } = useAuthContext()
 
     const Routes = useCallback(() => {
-        if (!user) {
+        if (!user || !token) {
             return <PublicRoutes />
         }
         else {
-            <PrivateRoutes />
+            return <PrivateRoutes />
         }
-    }, [user])
+    }, [user, token])
 
     return (
         <NavigationContainer>
-            <SystemBars style={"light"}/>
+            <SystemBars style={"light"} />
             <Routes />
         </NavigationContainer>
     )

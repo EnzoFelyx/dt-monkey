@@ -1,10 +1,12 @@
 import { Button } from "@/components/Button"
 import { Input } from "@/components/Input"
+import { useAuthContext } from "@/context/auth.context"
 import { PublicStackParamsList } from "@/routes/PublicRoutes"
 import { yupResolver } from '@hookform/resolvers/yup'
 import { NavigationProp, useNavigation } from "@react-navigation/native"
+import { AxiosError } from "axios"
 import { useForm } from "react-hook-form"
-import { Text, View } from "react-native"
+import { Alert, Text, View } from "react-native"
 import { schema } from "./schema"
 
 export interface FormsRegisterParam {
@@ -32,8 +34,18 @@ export const RegisterForm = () => {
 
     const navigation = useNavigation<NavigationProp<PublicStackParamsList>>()
 
-    const onSubmit = async () => {
+    const { handleRegister } = useAuthContext()
 
+    const onSubmit = async (userData: FormsRegisterParam) => {
+        try {
+            console.log(userData)
+            await handleRegister(userData)
+        } catch (error) {
+            Alert.alert("Erro", "Não foi possível registrar o usuário")
+            if (error instanceof AxiosError) {
+                console.log(error.response?.data)
+            }
+        }
     }
 
     return <>

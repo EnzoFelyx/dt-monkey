@@ -4,8 +4,10 @@ import { PublicStackParamsList } from "@/routes/PublicRoutes"
 import { yupResolver } from '@hookform/resolvers/yup'
 import { NavigationProp, useNavigation } from "@react-navigation/native"
 import { useForm } from "react-hook-form"
-import { Text, View } from "react-native"
+import { Alert, Text, View } from "react-native"
 import { schema } from "./schema"
+import { useAuthContext } from "@/context/auth.context"
+import { AxiosError } from "axios"
 
 export interface FormsLoginParams {
     email: string
@@ -15,6 +17,8 @@ export interface FormsLoginParams {
 export const LoginForm = () => {
 
     const navigation = useNavigation<NavigationProp<PublicStackParamsList>>()
+
+    const { handleAuthenticate } = useAuthContext()
 
     const {
         control,
@@ -28,8 +32,15 @@ export const LoginForm = () => {
         resolver: yupResolver(schema),
     })
 
-    const onSubmit = async () => {
+    const onSubmit = async (userData: FormsLoginParams) => {
 
+        try {
+            await handleAuthenticate(userData)
+        } catch (error) {
+            if (error instanceof AxiosError) {
+                console.log(error.response?.data)
+            }
+        }
     }
 
 
