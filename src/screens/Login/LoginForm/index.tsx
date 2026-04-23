@@ -1,15 +1,14 @@
 import { Button } from "@/components/Button"
 import { Input } from "@/components/Input"
+import { useAuthContext } from "@/context/auth.context"
 import { PublicStackParamsList } from "@/routes/PublicRoutes"
+import { useErrorHandler } from "@/shared/hooks/useErrorHandler"
 import { yupResolver } from '@hookform/resolvers/yup'
 import { NavigationProp, useNavigation } from "@react-navigation/native"
 import { useForm } from "react-hook-form"
-import { Alert, Text, View } from "react-native"
+import { ActivityIndicator, Text, View } from "react-native"
 import { schema } from "./schema"
-import { useAuthContext } from "@/context/auth.context"
-import { AxiosError } from "axios"
-import { AppError } from "@/shared/helpers/AppError"
-import { useSnackbarContext } from "@/context/snackbar.context"
+import { colors } from "@/shared/colors"
 
 export interface FormsLoginParams {
     email: string
@@ -21,8 +20,7 @@ export const LoginForm = () => {
     const navigation = useNavigation<NavigationProp<PublicStackParamsList>>()
 
     const { handleAuthenticate } = useAuthContext()
-
-    const { notify } = useSnackbarContext()
+    const { handleError } = useErrorHandler()
 
     const {
         control,
@@ -40,15 +38,7 @@ export const LoginForm = () => {
         try {
             await handleAuthenticate(userData)
         } catch (error) {
-          if(error instanceof AppError) {
-            notify({
-                message: error.message,
-                messageType: "ERROR"
-            })
-          }
-          else{
-            Alert.alert("Não caiu no app error")
-          }
+            handleError(error, "Falha ao logar.")
         }
     }
 
@@ -74,9 +64,10 @@ export const LoginForm = () => {
 
             <View className="flex-1 justify-between mt-8 mb-6 min-h-[250px]">
                 <Button onPress={handleSubmit(onSubmit)}
-                    iconName="arrow-forward"
+                    iconName={isSubmitting ? undefined : "arrow-forward"}
+                    disabled={isSubmitting}
                 >
-                    Login
+                    {isSubmitting ? <ActivityIndicator size={"small"} color={colors.white} /> : "Login"}
                 </Button>
 
                 <View>

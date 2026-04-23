@@ -2,11 +2,12 @@ import { Button } from "@/components/Button"
 import { Input } from "@/components/Input"
 import { useAuthContext } from "@/context/auth.context"
 import { PublicStackParamsList } from "@/routes/PublicRoutes"
+import { colors } from "@/shared/colors"
+import { useErrorHandler } from "@/shared/hooks/useErrorHandler"
 import { yupResolver } from '@hookform/resolvers/yup'
 import { NavigationProp, useNavigation } from "@react-navigation/native"
-import { AxiosError } from "axios"
 import { useForm } from "react-hook-form"
-import { Alert, Text, View } from "react-native"
+import { ActivityIndicator, Text, View } from "react-native"
 import { schema } from "./schema"
 
 export interface FormsRegisterParam {
@@ -17,6 +18,8 @@ export interface FormsRegisterParam {
 }
 
 export const RegisterForm = () => {
+
+    const { handleError } = useErrorHandler()
 
     const {
         control,
@@ -41,10 +44,7 @@ export const RegisterForm = () => {
             console.log(userData)
             await handleRegister(userData)
         } catch (error) {
-            Alert.alert("Erro", "Não foi possível registrar o usuário")
-            if (error instanceof AxiosError) {
-                console.log(error.response?.data)
-            }
+            handleError(error, "Falha ao cadastrar.")
         }
     }
 
@@ -87,9 +87,10 @@ export const RegisterForm = () => {
         <View className="flex-1 justify-between mt-8 mb-6 min-h-[250px]">
             <Button
                 onPress={handleSubmit(onSubmit)}
-                iconName="arrow-forward"
+                iconName={isSubmitting ? undefined : "arrow-forward"}
+                disabled={isSubmitting}
             >
-                Cadastrar
+                {isSubmitting ? <ActivityIndicator size={"small"} color={colors.white} /> : "Cadastrar"}
             </Button>
 
             <View>
