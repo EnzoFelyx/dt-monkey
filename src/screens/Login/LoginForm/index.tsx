@@ -8,6 +8,8 @@ import { Alert, Text, View } from "react-native"
 import { schema } from "./schema"
 import { useAuthContext } from "@/context/auth.context"
 import { AxiosError } from "axios"
+import { AppError } from "@/shared/helpers/AppError"
+import { useSnackbarContext } from "@/context/snackbar.context"
 
 export interface FormsLoginParams {
     email: string
@@ -19,6 +21,8 @@ export const LoginForm = () => {
     const navigation = useNavigation<NavigationProp<PublicStackParamsList>>()
 
     const { handleAuthenticate } = useAuthContext()
+
+    const { notify } = useSnackbarContext()
 
     const {
         control,
@@ -33,13 +37,18 @@ export const LoginForm = () => {
     })
 
     const onSubmit = async (userData: FormsLoginParams) => {
-
         try {
             await handleAuthenticate(userData)
         } catch (error) {
-            if (error instanceof AxiosError) {
-                console.log(error.response?.data)
-            }
+          if(error instanceof AppError) {
+            notify({
+                message: error.message,
+                messageType: "ERROR"
+            })
+          }
+          else{
+            Alert.alert("Não caiu no app error")
+          }
         }
     }
 
