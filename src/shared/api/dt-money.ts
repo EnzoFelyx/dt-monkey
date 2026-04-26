@@ -1,6 +1,7 @@
 import axios from "axios"
 import { Platform } from "react-native"
 import { AppError } from "../helpers/AppError"
+import { addTokenToRequest } from "../helpers/axios.helper"
 
 const baseURL = Platform.select({
     ios: "http://localhost:3001",
@@ -10,6 +11,8 @@ const baseURL = Platform.select({
 export const dtMoneyAPI = axios.create({
     baseURL,  
 })
+
+addTokenToRequest(dtMoneyAPI)
 
 dtMoneyAPI.interceptors.response.use((config) => config, (error) => {
     if(error.response && error.response.data){

@@ -1,21 +1,23 @@
-import { Login } from '@/screens/Login';
-import './src/styles/global.css'
-import NavigationRoutes from '@/routes';
-import { AuthContextProvider } from '@/context/auth.context';
-import { SnackbarContextProvider } from '@/context/snackbar.context';
 import { Snackbar } from '@/components/Snackbar';
+import { AuthContextProvider } from '@/context/auth.context';
 import { BottomSheetProvider } from '@/context/bottomsheet.context';
+import { SnackbarContextProvider } from '@/context/snackbar.context';
+import { TransactionContextProvide } from '@/context/transactions.context';
+import NavigationRoutes from '@/routes';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import './src/styles/global.css';
 
 export default function App() {
   return (
     <GestureHandlerRootView className='flex-1'>
       <SnackbarContextProvider>
         <AuthContextProvider>
-          <BottomSheetProvider>
-            <NavigationRoutes />
-            <Snackbar />
-          </BottomSheetProvider>
+          <TransactionContextProvide>
+            <BottomSheetProvider>
+              <NavigationRoutes />
+              <Snackbar />
+            </BottomSheetProvider>
+          </TransactionContextProvide>
         </AuthContextProvider>
       </SnackbarContextProvider>
     </GestureHandlerRootView>
