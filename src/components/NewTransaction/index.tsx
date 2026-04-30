@@ -3,14 +3,29 @@ import { colors } from "@/shared/colors"
 import { createTransaction } from "@/shared/interfaces/https/create-transaction"
 import { MaterialIcons } from "@expo/vector-icons"
 import { useState } from "react"
-import { Text, TextInput, TouchableOpacity, View } from "react-native"
+import { ActivityIndicator, Text, TextInput, TouchableOpacity, View } from "react-native"
 import CurrencyInput from "react-native-currency-input"
 import { SelectCategoryModal } from "../SelectCategoryModal"
 import { TransactionTypeSelector } from "../SelectType"
+import { TransactionSchema } from "./schema"
+import * as Yup from "yup"
+import { Button } from "../Button"
+import { ErrorMessage } from "../ErrorMessage"
+import { useTransactionContext } from "@/context/transactions.context"
+import { useErrorHandler } from "@/shared/hooks/useErrorHandler"
+
+type ValidationErrors = Record<keyof createTransaction, string>
 
 export const NewTransaction = () => {
 
     const { closeBottomSheet } = useBottomSheetContext()
+
+    const { createNewTransaction } = useTransactionContext()
+    const { handleError } = useErrorHandler()
+
+    const [loading, setLoading] = useState(false)
+
+    const [validationErrors, setValidationErrors] = useState<ValidationErrors | null>(null)
 
     const [transaction, setTransaction] = useState<createTransaction>({
         categoryId: 0,
@@ -24,6 +39,31 @@ export const NewTransaction = () => {
             ...prev,
             [key]: value
         }))
+    }
+
+    const handleCreateTransaction = async () => {
+        try {
+            setLoading(true)
+            await TransactionSchema.validate(transaction, {
+                abortEarly: false
+            })
+            await createNewTransaction(transaction)
+            closeBottomSheet()
+        } catch (error) {
+            if (error instanceof Yup.ValidationError) {
+                const erros = {} as ValidationErrors
+                error.inner.forEach(err => {
+                    if (err.path) {
+                        erros[err.path as keyof createTransaction] = err.message
+                    }
+                })
+                setValidationErrors(erros)
+            } else {
+                handleError(error, "Falha ao criar transação")
+            }
+        } finally {
+            setLoading(false)
+        }
     }
 
     return (
@@ -46,6 +86,11 @@ export const NewTransaction = () => {
                     onChangeText={text => setTransactionData('description', text)}
                     className="text-white text-base h-[50px] bg-background-primary my-2 rounded-[6] pl-4"
                 />
+                {
+                    validationErrors?.description && (
+                        <ErrorMessage>{validationErrors.description}</ErrorMessage>
+                    )
+                }
 
                 <CurrencyInput
                     placeholder="Valor"
@@ -60,15 +105,43 @@ export const NewTransaction = () => {
                     className="text-white text-base h-[50px] bg-background-primary my-2 rounded-[6] pl-4"
                 />
 
+                {
+                    validationErrors?.value && (
+                        <ErrorMessage>{validationErrors.value}</ErrorMessage>
+                    )
+                }
+
                 <SelectCategoryModal
                     selectedCategory={transaction.categoryId}
                     onSelect={(categoryId) => setTransactionData("categoryId", categoryId)}
                 />
 
+                {
+                    validationErrors?.categoryId && (
+                        <ErrorMessage>{validationErrors.categoryId}</ErrorMessage>
+                    )
+                }
+
                 <TransactionTypeSelector
                     typeId={transaction.typeId}
                     setTransactionType={(typeId) => setTransactionData('typeId', typeId)}
                 />
+
+                {
+                    validationErrors?.typeId && (
+                        <ErrorMessage>{validationErrors.typeId}</ErrorMessage>
+                    )
+                }
+
+
+                <View className="my-4">
+                    <Button
+                        onPress={handleCreateTransaction}
+                        disabled={loading}
+                    >
+                        {loading ? <ActivityIndicator color={colors.white} /> : "Registrar"}
+                    </Button>
+                </View>
 
             </View>
         </View>
