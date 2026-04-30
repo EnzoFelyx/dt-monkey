@@ -21,15 +21,18 @@ export const Home = () => {
 
     useEffect(() => {
         (async () => {
-            await handleFetchCategories()
-            await fetchTransactions()
+            await Promise.all([
+                handleFetchCategories(),
+                fetchTransactions()
+            ])
         })()
-    }, [])
+    }, []) //realiza a busca das categorias e transações ao montar o componente simultaneamente
 
     return (
-        <SafeAreaView className="flex-1 bg-background-secondary">
+        <SafeAreaView className="flex-1 bg-background-primary">
             <FlatList
                 data={[]}
+                className="bg-background-secondary"
                 /* keyExtractor={(item) => item.id} */
                 renderItem={({ }) => (
                     <></>
