@@ -1,6 +1,8 @@
 import { dtMoneyAPI } from "@/shared/api/dt-money";
 import { createTransaction } from "@/shared/interfaces/https/create-transaction";
+import { GetTransactionParams, GetTransactionResponse } from "@/shared/interfaces/https/get-transaction-resquet";
 import { TransactionCategory } from "@/shared/interfaces/https/transaction-category-response";
+import qs from "qs"
 
 export const getTransactionCategories = async (): Promise<TransactionCategory[]> => {
     const { data } = await dtMoneyAPI.get<TransactionCategory[]>("/transaction/categories")
@@ -9,4 +11,12 @@ export const getTransactionCategories = async (): Promise<TransactionCategory[]>
 
 export const createNewTransaction = async (transaction: createTransaction) => {
     await dtMoneyAPI.post("/transaction", transaction)
+}
+
+export const getTransactions = async (params: GetTransactionParams): Promise<GetTransactionResponse> => {
+    const { data } = await dtMoneyAPI.get<GetTransactionResponse>("/transaction", {
+        params,
+        paramsSerializer: (params) => qs.stringify(params, { arrayFormat: "repeat" })
+    })
+    return data
 }

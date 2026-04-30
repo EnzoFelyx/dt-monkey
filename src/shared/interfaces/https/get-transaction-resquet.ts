@@ -1,0 +1,21 @@
+import { TotalTransaction } from "../total-transaction"
+import { Transaction } from "../transaction-request"
+
+export interface GetTransactionParams {
+    page: number
+    perPage: number
+    from?: Date
+    to?: Date
+    typeId?: number
+    categoryId?: number
+    searchText?: string
+}
+
+export interface GetTransactionResponse {
+    data: Transaction[]
+    totalRows: number;
+    totalPages: number;
+    page: number;
+    perPage: number;
+    totalTransactions: TotalTransaction
+}
