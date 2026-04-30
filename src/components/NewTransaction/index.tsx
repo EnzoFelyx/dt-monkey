@@ -5,6 +5,7 @@ import { MaterialIcons } from "@expo/vector-icons"
 import { useState } from "react"
 import { Text, TextInput, TouchableOpacity, View } from "react-native"
 import CurrencyInput from "react-native-currency-input"
+import { SelectCategoryModal } from "../SelectCategoryModal"
 import { TransactionTypeSelector } from "../SelectType"
 
 export const NewTransaction = () => {
@@ -57,6 +58,11 @@ export const NewTransaction = () => {
                     value={transaction.value}
                     onChangeValue={(value) => setTransactionData('value', value ?? 0)}
                     className="text-white text-base h-[50px] bg-background-primary my-2 rounded-[6] pl-4"
+                />
+
+                <SelectCategoryModal
+                    selectedCategory={transaction.categoryId}
+                    onSelect={(categoryId) => setTransactionData("categoryId", categoryId)}
                 />
 
                 <TransactionTypeSelector
