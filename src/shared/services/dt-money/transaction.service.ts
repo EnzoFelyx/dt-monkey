@@ -20,3 +20,7 @@ export const getTransactions = async (params: GetTransactionParams): Promise<Get
     })
     return data
 }
+
+export const deleteTransaction = async (id: number) => {
+    await dtMoneyAPI.delete(`transaction/${id}`)
+}

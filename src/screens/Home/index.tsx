@@ -5,10 +5,11 @@ import { use, useEffect } from "react"
 import { FlatList } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
 import { ListHeader } from "./ListHeader"
+import { TransactionCard } from "./TransactionCard"
 
 export const Home = () => {
 
-    const { fetchCategories, fetchTransactions } = useTransactionContext()
+    const { fetchCategories, fetchTransactions, transactions } = useTransactionContext()
     const { handleError } = useErrorHandler()
 
     const handleFetchCategories = async () => {
@@ -31,12 +32,10 @@ export const Home = () => {
     return (
         <SafeAreaView className="flex-1 bg-background-primary">
             <FlatList
-                data={[]}
                 className="bg-background-secondary"
-                /* keyExtractor={(item) => item.id} */
-                renderItem={({ }) => (
-                    <></>
-                )}
+                data={transactions}
+                keyExtractor={(item) => `transaction-${item.id}`}
+                renderItem={({ item }) => <TransactionCard transaction={item} />}
                 ListHeaderComponent={ListHeader}
             />
         </SafeAreaView>
