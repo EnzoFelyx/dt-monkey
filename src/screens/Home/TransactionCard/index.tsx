@@ -8,6 +8,7 @@ import { FC } from "react";
 import { Text, View } from "react-native";
 import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import { RightAction } from "./RightAction";
+import { LeftAction } from "./LeftAction";
 
 interface Params {
     transaction: Transaction
@@ -26,8 +27,10 @@ export const TransactionCard: FC<Params> = ({ transaction }) => {
                 width: "90%",
                 marginBottom: 16,
             }}
-            renderRightActions={() => <RightAction transactionID={transaction.id}/>}
+            renderRightActions={() => <RightAction transactionID={transaction.id} />}
+            renderLeftActions={() => <LeftAction transaction={transaction} />}
             overshootRight={false}
+            overshootLeft={false}
         >
             <View className="h-[140] bg-background-tertiary rounded-[6] p-6">
                 <Text className="text-white text-base">{transaction.description}</Text>

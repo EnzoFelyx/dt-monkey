@@ -1,5 +1,6 @@
 import { createTransaction } from "@/shared/interfaces/https/create-transaction"
 import { TransactionCategory } from "@/shared/interfaces/https/transaction-category-response"
+import { updateTransaction } from "@/shared/interfaces/https/update-transaction"
 import { TotalTransaction } from "@/shared/interfaces/total-transaction"
 import { Transaction } from "@/shared/interfaces/transaction-request"
 import * as transactionService from "@/shared/services/dt-money/transaction.service"
@@ -9,6 +10,7 @@ export type TransactionContextType = {
     fetchCategories: () => Promise<void>
     categories: TransactionCategory[]
     createNewTransaction: (transaction: createTransaction) => Promise<void>
+    updateTransaction: (transaction: updateTransaction) => Promise<void>
     fetchTransactions: () => Promise<void>
     totalTransactions: TotalTransaction
     transactions: Transaction[]
@@ -36,6 +38,10 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
         await transactionService.createNewTransaction(transaction)
     }
 
+    const updateTransaction = async (transaction: updateTransaction) => {
+        await transactionService.updateTranasction(transaction)
+    }
+
     const fetchTransactions = useCallback(async () => {
         const transactionsResponse = await transactionService.getTransactions({
             page: 1,
@@ -51,6 +57,7 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
                 fetchCategories,
                 categories,
                 createNewTransaction,
+                updateTransaction,
                 fetchTransactions,
                 totalTransactions,
                 transactions

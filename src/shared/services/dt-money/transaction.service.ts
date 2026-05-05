@@ -2,7 +2,8 @@ import { dtMoneyAPI } from "@/shared/api/dt-money";
 import { createTransaction } from "@/shared/interfaces/https/create-transaction";
 import { GetTransactionParams, GetTransactionResponse } from "@/shared/interfaces/https/get-transaction-resquet";
 import { TransactionCategory } from "@/shared/interfaces/https/transaction-category-response";
-import qs from "qs"
+import { updateTransaction } from "@/shared/interfaces/https/update-transaction";
+import qs from "qs";
 
 export const getTransactionCategories = async (): Promise<TransactionCategory[]> => {
     const { data } = await dtMoneyAPI.get<TransactionCategory[]>("/transaction/categories")
@@ -23,4 +24,8 @@ export const getTransactions = async (params: GetTransactionParams): Promise<Get
 
 export const deleteTransaction = async (id: number) => {
     await dtMoneyAPI.delete(`transaction/${id}`)
+}
+
+export const updateTranasction = async (transaction: updateTransaction) => {
+    await dtMoneyAPI.put("/transaction", transaction)
 }
