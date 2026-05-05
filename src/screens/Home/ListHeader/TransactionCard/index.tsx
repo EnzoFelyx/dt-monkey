@@ -7,6 +7,7 @@ import { Text, View } from "react-native"
 import { CARD_DATA } from "./strategies/card-strategy"
 import { ICONS } from "./strategies/icon-strategy"
 import { TransactionCardProps } from "./types"
+import { moneyMap } from "@/shared/utils/moneyMap"
 
 export const TransactionCard: FC<TransactionCardProps> = ({ type, amount }) => {
 
@@ -19,13 +20,13 @@ export const TransactionCard: FC<TransactionCardProps> = ({ type, amount }) => {
 
     return (
         <View className={`bg-${cardData.bgColor} min-w-[280] rounded-[6] px-8 py-6 justify-between mr-6`}>
-            <View className="flex-row justify-between items-center mg-1">
+            <View className="flex-row justify-between items-center">
                 <Text className="text-white text-base">{cardData.label}</Text>
                 <MaterialIcons name={iconData.name} size={26} color={iconData.color} />
             </View>
             <View>
                 <Text className="text-gray-400 font-bold text-2xl">
-                    R$ {amount.toFixed(2).replace(".", ",")}
+                    R$ {moneyMap(amount)}
                 </Text>
                 {
                     type !== 'total' && (

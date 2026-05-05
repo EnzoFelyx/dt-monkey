@@ -9,6 +9,7 @@ import { Text, View } from "react-native";
 import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import { RightAction } from "./RightAction";
 import { LeftAction } from "./LeftAction";
+import { moneyMap } from "@/shared/utils/moneyMap";
 
 interface Params {
     transaction: Transaction
@@ -36,7 +37,7 @@ export const TransactionCard: FC<Params> = ({ transaction }) => {
                 <Text className="text-white text-base">{transaction.description}</Text>
                 <Text className={clsx("text-2xl font-bold mt-2", isExpanse ? "text-accent-red" : "text-accent-brand-light")}>
                     {isExpanse && "-"}
-                    R${" "}{transaction.value.toFixed(2).replace(".", ",")}
+                    R${" "}{moneyMap(transaction.value)}
                 </Text>
                 <View className="flex-row w-full justify-between items-center">
                     <View className="items-center flex-row mt-3">

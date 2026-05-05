@@ -14,6 +14,8 @@ export type TransactionContextType = {
     fetchTransactions: () => Promise<void>
     totalTransactions: TotalTransaction
     transactions: Transaction[]
+    refreshTransaction: () => Promise<void>
+    loading: boolean
 }
 
 export const TransactionContext = createContext({} as TransactionContextType)
@@ -23,11 +25,26 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
     const [categories, setCategories] = useState<TransactionCategory[]>([])
     const [transactions, setTransactions] = useState<Transaction[]>([])
 
+    const [loading, setLoading] = useState(false)
+
     const [totalTransactions, setTotalTransactions] = useState<TotalTransaction>({
         total: 0,
         revenue: 0,
         expense: 0
     })
+
+    const refreshTransaction = async () => {
+        setLoading(true)
+        const transactionsResponse = await transactionService.getTransactions({
+            page: 1,
+            perPage: 10
+        })
+        setTransactions(transactionsResponse.data)
+        setTotalTransactions(transactionsResponse.totalTransactions)
+        setLoading(false)
+    }
+
+
 
     const fetchCategories = async () => {
         const categoriesResponse = await transactionService.getTransactionCategories()
@@ -36,10 +53,12 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
 
     const createNewTransaction = async (transaction: createTransaction) => {
         await transactionService.createNewTransaction(transaction)
+        await refreshTransaction()
     }
 
     const updateTransaction = async (transaction: updateTransaction) => {
         await transactionService.updateTranasction(transaction)
+        await refreshTransaction()
     }
 
     const fetchTransactions = useCallback(async () => {
@@ -60,6 +79,8 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
                 updateTransaction,
                 fetchTransactions,
                 totalTransactions,
+                refreshTransaction,
+                loading,
                 transactions
             }}
         >
