@@ -9,7 +9,7 @@ import { TransactionCard } from "./TransactionCard"
 
 export const Home = () => {
 
-    const { fetchCategories, fetchTransactions, transactions, refreshTransaction, loading } = useTransactionContext()
+    const { fetchCategories, fetchTransactions, transactions, refreshTransaction, loading, loadMoreTransactions } = useTransactionContext()
     const { handleError } = useErrorHandler()
 
     const handleFetchCategories = async () => {
@@ -20,11 +20,35 @@ export const Home = () => {
         }
     }
 
+    const handleFetchInitialTransactions = async () => {
+        try {
+            await fetchTransactions({ page: 1 })
+        } catch (error) {
+            handleError(error, "Não foi possível carregar transações")
+        }
+    }
+
+    const handleLoadMoreTransaction = async () => {
+        try {
+            await loadMoreTransactions()
+        } catch (error) {
+            handleError(error, "Não foi possível carregar novas transações")
+        }
+    }
+
+    const handleRefreshTransactions = async () => {
+        try {
+            await refreshTransaction()
+        } catch (error) {
+            handleError(error, "Não foi possível recarregar as transações")
+        }
+    }
+
     useEffect(() => {
         (async () => {
             await Promise.all([
                 handleFetchCategories(),
-                fetchTransactions()
+                handleFetchInitialTransactions()
             ])
         })()
     }, []) //realiza a busca das categorias e transações ao montar o componente simultaneamente
@@ -34,12 +58,15 @@ export const Home = () => {
             <FlatList
                 className="bg-background-secondary"
                 data={transactions}
+                showsVerticalScrollIndicator={false}
                 keyExtractor={(item) => `transaction-${item.id}`}
                 renderItem={({ item }) => <TransactionCard transaction={item} />}
                 ListHeaderComponent={ListHeader}
+                onEndReached={handleLoadMoreTransaction}
+                onEndReachedThreshold={0.5}
                 refreshControl={
                     <RefreshControl
-                        onRefresh={refreshTransaction}
+                        onRefresh={handleRefreshTransactions}
                         refreshing={loading}
                     />
                 }

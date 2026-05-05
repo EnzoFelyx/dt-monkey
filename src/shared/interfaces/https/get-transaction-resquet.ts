@@ -1,6 +1,13 @@
 import { TotalTransaction } from "../total-transaction"
 import { Transaction } from "../transaction-request"
 
+export interface Pagination {
+    page: number
+    perPage: number
+    totalRows?: number
+    totalPages: number
+}
+
 export interface GetTransactionParams {
     page: number
     perPage: number

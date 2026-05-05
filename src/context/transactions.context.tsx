@@ -1,4 +1,5 @@
 import { createTransaction } from "@/shared/interfaces/https/create-transaction"
+import { Pagination } from "@/shared/interfaces/https/get-transaction-resquet"
 import { TransactionCategory } from "@/shared/interfaces/https/transaction-category-response"
 import { updateTransaction } from "@/shared/interfaces/https/update-transaction"
 import { TotalTransaction } from "@/shared/interfaces/total-transaction"
@@ -6,16 +7,21 @@ import { Transaction } from "@/shared/interfaces/transaction-request"
 import * as transactionService from "@/shared/services/dt-money/transaction.service"
 import { createContext, FC, PropsWithChildren, useCallback, useContext, useState } from "react"
 
+interface FetchTransactionParams {
+    page: number
+}
+
 export type TransactionContextType = {
     fetchCategories: () => Promise<void>
     categories: TransactionCategory[]
     createNewTransaction: (transaction: createTransaction) => Promise<void>
     updateTransaction: (transaction: updateTransaction) => Promise<void>
-    fetchTransactions: () => Promise<void>
+    fetchTransactions: (params: FetchTransactionParams) => Promise<void>
     totalTransactions: TotalTransaction
     transactions: Transaction[]
     refreshTransaction: () => Promise<void>
     loading: boolean
+    loadMoreTransactions: () => Promise<void>
 }
 
 export const TransactionContext = createContext({} as TransactionContextType)
@@ -33,18 +39,32 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
         expense: 0
     })
 
-    const refreshTransaction = async () => {
+    const [pagination, setPagination] = useState<Pagination>({
+        page: 1,
+        perPage: 15,
+        totalRows: 0,
+        totalPages: 0,
+    })
+
+    const refreshTransaction = useCallback(async () => {
+
+        const { page, perPage } = pagination
+
         setLoading(true)
         const transactionsResponse = await transactionService.getTransactions({
             page: 1,
-            perPage: 10
+            perPage: page * perPage,
         })
         setTransactions(transactionsResponse.data)
         setTotalTransactions(transactionsResponse.totalTransactions)
+        setPagination({
+            ...pagination,
+            page,
+            totalPages: transactionsResponse.totalPages,
+            totalRows: transactionsResponse.totalRows
+        })
         setLoading(false)
-    }
-
-
+    }, [pagination])
 
     const fetchCategories = async () => {
         const categoriesResponse = await transactionService.getTransactionCategories()
@@ -61,14 +81,29 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
         await refreshTransaction()
     }
 
-    const fetchTransactions = useCallback(async () => {
-        const transactionsResponse = await transactionService.getTransactions({
-            page: 1,
-            perPage: 10
-        })
-        setTransactions(transactionsResponse.data)
-        setTotalTransactions(transactionsResponse.totalTransactions)
-    }, [])
+    const fetchTransactions = useCallback(
+        async ({ page = 1 }: FetchTransactionParams) => {
+            setLoading(true)
+            const transactionsResponse = await transactionService.getTransactions({
+                page: page,
+                perPage: pagination.perPage,
+            })
+
+            if (page === 1) {
+                setTransactions(transactionsResponse.data)
+            }
+            else {
+                setTransactions((prevState) => [...prevState, ...transactionsResponse.data])
+            }
+            setTotalTransactions(transactionsResponse.totalTransactions)
+            setPagination({ ...pagination, page, totalRows: transactionsResponse.totalRows, totalPages: transactionsResponse.totalPages })
+            setLoading(false)
+        }, [pagination])
+
+    const loadMoreTransactions = useCallback(async () => {
+        if (loading || pagination.page >= pagination.totalPages) return
+        fetchTransactions({ page: pagination.page + 1 })
+    }, [loading, pagination])
 
     return (
         <TransactionContext.Provider
@@ -81,7 +116,8 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
                 totalTransactions,
                 refreshTransaction,
                 loading,
-                transactions
+                transactions,
+                loadMoreTransactions
             }}
         >
             {children}
