@@ -18,7 +18,8 @@ export const Home = () => {
         refreshTransaction,
         loadMoreTransactions,
         handleLoadings,
-        loadings
+        loadings,
+        pagination
     } = useTransactionContext()
 
     const { handleError } = useErrorHandler()
@@ -59,6 +60,7 @@ export const Home = () => {
 
     const handleLoadMoreTransaction = async () => {
         if (loadings.loadMore) return
+        if (pagination.page >= pagination.totalPages) return
         try {
             handleLoadings({
                 key: 'loadMore',

@@ -3,6 +3,7 @@ import { useTransactionContext } from "@/context/transactions.context"
 import { TransactionTypes } from "@/shared/enums/transaction-types"
 import { ScrollView, View } from "react-native"
 import { TransactionCard } from "./TransactionCard"
+import { FilterInput } from "./FilterInput"
 
 export const ListHeader = () => {
 
@@ -24,6 +25,7 @@ export const ListHeader = () => {
                     <TransactionCard type={"total"} amount={totalTransactions.total} />
                 </ScrollView>
             </View>
+            <FilterInput />
         </>
     )
 }

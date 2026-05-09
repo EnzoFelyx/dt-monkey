@@ -34,6 +34,9 @@ export type TransactionContextType = {
     loadings: Loadings
     handleLoadings: (params: HandleLoadingParams) => void
     loadMoreTransactions: () => Promise<void>
+    pagination: Pagination
+    setSearchText: (text: string) => void
+    searchText: string
 }
 
 export const TransactionContext = createContext({} as TransactionContextType)
@@ -42,6 +45,8 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
 
     const [categories, setCategories] = useState<TransactionCategory[]>([])
     const [transactions, setTransactions] = useState<Transaction[]>([])
+
+    const [searchText, setSearchText] = useState("")
 
     const [loadings, setLoadings] = useState<Loadings>({
         initial: false,
@@ -57,7 +62,7 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
 
     const [pagination, setPagination] = useState<Pagination>({
         page: 1,
-        perPage: 4,
+        perPage: 15,
         totalRows: 0,
         totalPages: 0,
     })
@@ -102,6 +107,7 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
             const transactionsResponse = await transactionService.getTransactions({
                 page: page,
                 perPage: pagination.perPage,
+                searchText
             })
 
             if (page === 1) {
@@ -112,7 +118,7 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
             }
             setTotalTransactions(transactionsResponse.totalTransactions)
             setPagination({ ...pagination, page, totalRows: transactionsResponse.totalRows, totalPages: transactionsResponse.totalPages })
-        }, [pagination])
+        }, [pagination, searchText])
 
     const loadMoreTransactions = useCallback(async () => {
         if (pagination.page >= pagination.totalPages) return
@@ -132,7 +138,10 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
                 handleLoadings,
                 loadings,
                 transactions,
-                loadMoreTransactions
+                loadMoreTransactions,
+                pagination,
+                setSearchText,
+                searchText
             }}
         >
             {children}
