@@ -4,6 +4,7 @@ import { MaterialIcons } from "@expo/vector-icons"
 import { Text, TouchableOpacity, View } from "react-native"
 import { DateFilter } from "./DateFilter"
 import { CategoryFilter } from "./CategoryFilter"
+import { TypeFilter } from "./TypeFilter"
 
 export const TransactionsFilter = () => {
 
@@ -19,6 +20,7 @@ export const TransactionsFilter = () => {
             </View>
             <DateFilter />
             <CategoryFilter />
+            <TypeFilter />
         </View>
     )
 }
