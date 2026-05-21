@@ -44,6 +44,7 @@ export type TransactionContextType = {
     searchText: string
     filters: Filters
     handleFilters: (params: HandleFiltersParams) => void
+    handleCategoryFilter: (categoryId: number) => void
 }
 
 export const TransactionContext = createContext({} as TransactionContextType)
@@ -143,6 +144,16 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
         setFilters((prev) => ({ ...prev, [key]: value }))
     }
 
+    const handleCategoryFilter = (categoryId: number) => {
+        setFilters((prev) => ({
+            ...prev,
+            categoryIds: {
+                ...prev.categoryIds,
+                [categoryId]: !Boolean(prev.categoryIds[categoryId])
+            }
+        }))
+    }
+
     return (
         <TransactionContext.Provider
             value={{
@@ -161,7 +172,8 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
                 setSearchText,
                 searchText,
                 filters,
-                handleFilters
+                handleFilters,
+                handleCategoryFilter
             }}
         >
             {children}
