@@ -1,5 +1,5 @@
 import { createTransaction } from "@/shared/interfaces/https/create-transaction"
-import { Pagination } from "@/shared/interfaces/https/get-transaction-resquet"
+import { Filters, Pagination } from "@/shared/interfaces/https/get-transaction-resquet"
 import { TransactionCategory } from "@/shared/interfaces/https/transaction-category-response"
 import { updateTransaction } from "@/shared/interfaces/https/update-transaction"
 import { TotalTransaction } from "@/shared/interfaces/total-transaction"
@@ -22,6 +22,11 @@ interface HandleLoadingParams {
     value: boolean
 }
 
+interface HandleFiltersParams {
+    key: keyof Filters
+    value: Date | Boolean | number
+}
+
 export type TransactionContextType = {
     fetchCategories: () => Promise<void>
     categories: TransactionCategory[]
@@ -37,6 +42,8 @@ export type TransactionContextType = {
     pagination: Pagination
     setSearchText: (text: string) => void
     searchText: string
+    filters: Filters
+    handleFilters: (params: HandleFiltersParams) => void
 }
 
 export const TransactionContext = createContext({} as TransactionContextType)
@@ -47,6 +54,13 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
     const [transactions, setTransactions] = useState<Transaction[]>([])
 
     const [searchText, setSearchText] = useState("")
+
+    const [filters, setFilters] = useState<Filters>({
+        categoryIds: {},
+        typeId: undefined,
+        from: undefined,
+        to: undefined
+    })
 
     const [loadings, setLoadings] = useState<Loadings>({
         initial: false,
@@ -125,6 +139,10 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
         await fetchTransactions({ page: pagination.page + 1 })
     }, [pagination])
 
+    const handleFilters = ({ key, value }: HandleFiltersParams) => {
+        setFilters((prev) => ({ ...prev, [key]: value }))
+    }
+
     return (
         <TransactionContext.Provider
             value={{
@@ -141,7 +159,9 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
                 loadMoreTransactions,
                 pagination,
                 setSearchText,
-                searchText
+                searchText,
+                filters,
+                handleFilters
             }}
         >
             {children}

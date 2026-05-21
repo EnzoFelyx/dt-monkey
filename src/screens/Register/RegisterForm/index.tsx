@@ -41,7 +41,6 @@ export const RegisterForm = () => {
 
     const onSubmit = async (userData: FormsRegisterParam) => {
         try {
-            console.log(userData)
             await handleRegister(userData)
         } catch (error) {
             handleError(error, "Falha ao cadastrar.")

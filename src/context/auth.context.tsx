@@ -25,7 +25,6 @@ export const AuthContextProvider: FC<PropsWithChildren> = ({ children }) => {
     const handleAuthenticate = async (userData: FormsLoginParams) => {
         const { token, user } = await authService.authenticate(userData)
         await AsyncStorage.setItem("dt-money-user", JSON.stringify({ user, token }))
-        console.log(token, user)
         setUser(user)
         setToken(token)
     }
