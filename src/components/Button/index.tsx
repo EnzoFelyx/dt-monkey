@@ -9,12 +9,15 @@ type ButtonMode = "fill" | "outiline"
 interface ButtonParams extends TouchableOpacityProps {
     mode?: ButtonMode
     iconName?: keyof typeof MaterialIcons.glyphMap
+    widthFull?: boolean
 }
 
 export const Button: FC<PropsWithChildren<ButtonParams>> = ({
     children,
     mode = "fill",
     iconName,
+    className,
+    widthFull = true,
     ...rest
 }) => {
 
@@ -22,7 +25,7 @@ export const Button: FC<PropsWithChildren<ButtonParams>> = ({
 
     return (
         <TouchableOpacity
-            className={clsx("w-full rounded-xl px-5 flex-row items-center h-button",
+            className={clsx(className, widthFull && "w-full", "rounded-xl px-5 flex-row items-center h-button",
                 iconName ? "justify-between" : "justify-center",
                 {
                     "bg-accent-brand": isFill,
