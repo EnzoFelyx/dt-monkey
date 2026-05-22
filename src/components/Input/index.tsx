@@ -63,6 +63,7 @@ export const Input = <T extends FieldValues>({
                             onFocus={checkFocus}
                             onEndEditing={checkFocus}
                             secureTextEntry={showPassword}
+                            autoCapitalize="none"
                             ref={inputRef}
                             {...rest}
                         />
