@@ -1,6 +1,6 @@
 # DT Money
 
-Aplicativo mobile para gerenciamento de transações financeiras, desenvolvido a partir de um projeto da [Rocketseat](https://www.rocketseat.com.br/).
+Aplicativo didático mobile para gerenciamento de transações financeiras, desenvolvido a partir de um projeto da [Rocketseat](https://www.rocketseat.com.br/).
 
 ## Sobre o Projeto
 
@@ -204,7 +204,7 @@ O gerenciamento de estado é feito via **Context API** com quatro contextos prin
 
 # DT Money (English Version)
 
-Mobile application for financial transaction management, developed based on a [Rocketseat](https://www.rocketseat.com.br/) project.
+Educational mobile application for financial transaction management, developed based on a [Rocketseat](https://www.rocketseat.com.br/) project.
 
 ## About the Project
 
