@@ -63,7 +63,7 @@ export const LoginForm = () => {
             />
 
             <View className="flex-1 justify-between mt-8 mb-6 min-h-[250px]">
-                <Button onPress={handleSubmit(onSubmit)}
+                <Button onPress={() => handleSubmit(onSubmit)()}
                     iconName={isSubmitting ? undefined : "arrow-forward"}
                     disabled={isSubmitting}
                 >

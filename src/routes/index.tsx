@@ -1,7 +1,7 @@
 import { useAuthContext } from "@/context/auth.context";
 import { NavigationContainer } from "@react-navigation/native";
 import { useCallback, useState } from "react";
-import { SystemBars } from "react-native-edge-to-edge";
+import { StatusBar } from "expo-status-bar";
 import { PrivateRoutes } from "./PrivateRoutes";
 import { PublicRoutes } from "./PublicRoutes";
 import { Loading } from "@/screens/Loading";
@@ -25,7 +25,7 @@ const NavigationRoutes = () => {
 
     return (
         <NavigationContainer>
-            <SystemBars style={"light"} />
+            <StatusBar style="light" />
             <Routes />
         </NavigationContainer>
     )
