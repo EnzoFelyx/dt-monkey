@@ -5,8 +5,8 @@ A React Native personal finance app with JWT authentication, combined filters, a
 [Português](README.md) · **English**
 
 ![Expo](https://img.shields.io/badge/Expo-54-000020?logo=expo&logoColor=white)
-![React Native](https://img.shields.io/badge/React_Native-0.81-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![React Native](https://img.shields.io/badge/React_Native-0.88-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
 ![NativeWind](https://img.shields.io/badge/NativeWind-4.2-38BDF8?logo=tailwindcss&logoColor=white)
 ![React Navigation](https://img.shields.io/badge/React_Navigation-7-6B52AE)
 
@@ -33,15 +33,15 @@ Global state is split across four Context APIs, each with a single job: authenti
 
 | Technology | Version | Role in the project |
 |------------|---------|---------------------|
-| React Native | 0.81.5 | Application foundation |
-| Expo | ~54.0.33 | Platform and build |
-| TypeScript | ~5.9.2 | Static typing |
-| React Navigation | ^7.8.10 | Stack navigation, with public and private routes |
+| React Native | 0.88.2 | Application foundation |
+| Expo | ~58.1.3 | Platform and build |
+| TypeScript | ~6.0.3 | Static typing |
+| React Navigation | ^7.12.3 | Stack navigation, with public and private routes |
 | NativeWind | ^4.2.3 | Utility styling with Tailwind |
 | React Hook Form + Yup | ^7.72.1 / ^1.7.1 | Forms and schema validation |
 | Axios | ^1.15.1 | HTTP client, with the token added by an interceptor |
 | Gorhom Bottom Sheet | ^5.2.10 | Create/edit transaction form |
-| Reanimated + Gesture Handler | ~4.1.1 / ~2.28.0 | Card swipes and animations |
+| Reanimated + Gesture Handler | 4.7.1 / ~3.3.0 | Card swipes and animations |
 | AsyncStorage | 2.2.0 | Session persistence |
 | date-fns | ^4.1.0 | Date formatting and filtering |
 

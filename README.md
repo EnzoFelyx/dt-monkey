@@ -5,8 +5,8 @@ Aplicativo mobile de controle financeiro em React Native, com autenticação JWT
 **Português** · [English](README.en.md)
 
 ![Expo](https://img.shields.io/badge/Expo-54-000020?logo=expo&logoColor=white)
-![React Native](https://img.shields.io/badge/React_Native-0.81-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![React Native](https://img.shields.io/badge/React_Native-0.88-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
 ![NativeWind](https://img.shields.io/badge/NativeWind-4.2-38BDF8?logo=tailwindcss&logoColor=white)
 ![React Navigation](https://img.shields.io/badge/React_Navigation-7-6B52AE)
 
@@ -33,15 +33,15 @@ O estado global é organizado em quatro Context APIs, cada uma com uma responsab
 
 | Tecnologia | Versão | Papel no projeto |
 |------------|--------|------------------|
-| React Native | 0.81.5 | Base do aplicativo |
-| Expo | ~54.0.33 | Plataforma e build |
-| TypeScript | ~5.9.2 | Tipagem estática |
-| React Navigation | ^7.8.10 | Navegação em pilha, com rotas públicas e privadas |
+| React Native | 0.88.2 | Base do aplicativo |
+| Expo | ~58.1.3 | Plataforma e build |
+| TypeScript | ~6.0.3 | Tipagem estática |
+| React Navigation | ^7.12.3 | Navegação em pilha, com rotas públicas e privadas |
 | NativeWind | ^4.2.3 | Estilo utilitário com Tailwind |
 | React Hook Form + Yup | ^7.72.1 / ^1.7.1 | Formulários e validação por schema |
 | Axios | ^1.15.1 | Cliente HTTP, com token injetado por interceptor |
 | Gorhom Bottom Sheet | ^5.2.10 | Formulário de criação e edição de transação |
-| Reanimated + Gesture Handler | ~4.1.1 / ~2.28.0 | Swipe nos cards e animações |
+| Reanimated + Gesture Handler | 4.7.1 / ~3.3.0 | Swipe nos cards e animações |
 | AsyncStorage | 2.2.0 | Persistência da sessão |
 | date-fns | ^4.1.0 | Formatação e filtro por data |
 
