@@ -3,7 +3,7 @@ import { MaterialIcons } from "@expo/vector-icons"
 import clsx from 'clsx'
 import React, { useRef, useState } from "react"
 import { Control, Controller, FieldValues, Path } from "react-hook-form"
-import { Text, TextInput, TextInputProps, TouchableOpacity, View } from "react-native"
+import { Text, TextInput, TextInputInstance, TextInputProps, TouchableOpacity, View } from "react-native"
 import { ErrorMessage } from "../ErrorMessage"
 
 interface InputParams<T extends FieldValues> extends TextInputProps {
@@ -22,7 +22,7 @@ export const Input = <T extends FieldValues>({
     ...rest
 }: InputParams<T>) => {
 
-    const inputRef = useRef<TextInput>(null)
+    const inputRef = useRef<TextInputInstance>(null)
     const [isFocused, setIsFocused] = useState(false)
 
     const [showPassword, setShowPassword] = useState(secureTextEntry)

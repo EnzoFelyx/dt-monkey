@@ -114,9 +114,9 @@ export const Home = () => {
                 ListHeaderComponent={ListHeader}
                 onEndReached={handleLoadMoreTransaction}
                 onEndReachedThreshold={0.5}
-                ListEmptyComponent={loadings.initial ? null : EmptyList}
+                ListEmptyComponent={loadings.initial ? undefined : EmptyList}
                 ListFooterComponent={
-                    loadings.loadMore ? <ActivityIndicator color={colors["accent-brand-light"]} size={'large'} /> : null
+                    loadings.loadMore ? <ActivityIndicator color={colors["accent-brand-light"]} size={'large'} /> : undefined
                 }
                 refreshControl={
                     <RefreshControl
