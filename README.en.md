@@ -39,7 +39,7 @@ Global state is split across four Context APIs, each with a single job: authenti
 | React Navigation | ^7.12.3 | Stack navigation, with public and private routes |
 | NativeWind | ^4.2.3 | Utility styling with Tailwind |
 | React Hook Form + Yup | ^7.72.1 / ^1.7.1 | Forms and schema validation |
-| Axios | ^1.15.1 | HTTP client, with the token added by an interceptor |
+| Axios | ^1.20.0 | HTTP client, with the token added by an interceptor |
 | Gorhom Bottom Sheet | ^5.2.10 | Create/edit transaction form |
 | Reanimated + Gesture Handler | 4.7.1 / ~3.3.0 | Card swipes and animations |
 | AsyncStorage | 2.2.0 | Session persistence |
