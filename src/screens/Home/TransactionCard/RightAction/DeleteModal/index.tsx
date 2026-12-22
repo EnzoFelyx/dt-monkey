@@ -57,6 +57,7 @@ export const DeleteModal: FC<Params> = ({ visible, hideModal, handleDeleteTransa
                                     <TouchableOpacity
                                         className="w-[100] bg-none bg-accent-red-background-primary items-center justify-center p-3 rounded-[6]"
                                         onPress={handleDeleteTransaction}
+                                        disabled={loading}
                                     >
                                         <Text className="text-white">
                                             {loading ? <ActivityIndicator /> : "Apagar"}

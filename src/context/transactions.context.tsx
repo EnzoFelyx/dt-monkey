@@ -39,6 +39,7 @@ export type TransactionContextType = {
     categories: TransactionCategory[]
     createNewTransaction: (transaction: createTransaction) => Promise<void>
     updateTransaction: (transaction: updateTransaction) => Promise<void>
+    deleteTransaction: (transactionId: number) => Promise<void>
     fetchTransactions: (params: FetchTransactionParams) => Promise<void>
     totalTransactions: TotalTransaction
     transactions: Transaction[]
@@ -128,6 +129,11 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
         await refreshTransaction()
     }
 
+    const deleteTransaction = async (transactionId: number) => {
+        await transactionService.deleteTransaction(transactionId)
+        await refreshTransaction()
+    }
+
     const fetchTransactions = useCallback(
         async ({ page = 1 }: FetchTransactionParams) => {
             const transactionsResponse = await transactionService.getTransactions({
@@ -196,6 +202,7 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
                 categories,
                 createNewTransaction,
                 updateTransaction,
+                deleteTransaction,
                 fetchTransactions,
                 totalTransactions,
                 refreshTransaction,

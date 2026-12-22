@@ -1,11 +1,11 @@
 import { colors } from "@/shared/colors"
 import { useErrorHandler } from "@/shared/hooks/useErrorHandler"
-import * as transactionService from "@/shared/services/dt-money/transaction.service"
 import { MaterialIcons } from "@expo/vector-icons"
 import { FC, useState } from "react"
 import { TouchableOpacity } from "react-native"
 import { DeleteModal } from "./DeleteModal"
 import { useSnackbarContext } from "@/context/snackbar.context"
+import { useTransactionContext } from "@/context/transactions.context"
 
 interface Props {
     transactionID: number
@@ -17,6 +17,7 @@ export const RightAction: FC<Props> = ({ transactionID }) => {
 
     const [loading, setLoading] = useState(false)
     const { notify } = useSnackbarContext()
+    const { deleteTransaction } = useTransactionContext()
 
     const showModal = () => setModalVisible(true)
 
@@ -27,7 +28,7 @@ export const RightAction: FC<Props> = ({ transactionID }) => {
     const HandleDeleteTransaction = async () => {
         try {
             setLoading(true)
-            await transactionService.deleteTransaction(transactionID)
+            await deleteTransaction(transactionID)
             hideModal()
             notify({
                 message: "Transação deletada com sucesso",
