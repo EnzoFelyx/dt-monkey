@@ -113,6 +113,14 @@ src/
 
 ## Next Steps
 
+These are long-term goals: this is a demo project, and this is where I would take it.
+
+- **Money time machine** — simulate "what if I finance a car?" and compare your balance 1, 5 and 10 years from now.
+- **Finances on autopilot** — transactions arrive from the bank through Open Finance, and AI sorts them into categories.
+- **Talk to your money** — ask "how much have I spent on delivery since March?" and get a warning before the month gets tight.
+
+### Known gaps
+
 - **API address from an environment variable** (`EXPO_PUBLIC_API_URL`) instead of editing code to run on Android
 - **Tests** for the services and the transaction context filters
 - **Distributable build** with EAS Build, producing an APK for direct download
