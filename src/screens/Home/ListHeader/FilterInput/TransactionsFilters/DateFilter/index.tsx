@@ -1,6 +1,6 @@
 import { useTransactionContext } from "@/context/transactions.context"
 import clsx from "clsx"
-import { format, isValid } from "date-fns"
+import { endOfDay, format, isValid, startOfDay } from "date-fns"
 import { ptBR } from "date-fns/locale"
 import { useState } from "react"
 import { Text, TouchableOpacity, View } from "react-native"
@@ -19,7 +19,7 @@ export const DateFilter = () => {
 
     const onStartConfirm = (selectedDate: Date) => {
         setShowStartDate(false)
-        handleFilters({ key: 'from', value: selectedDate })
+        handleFilters({ key: 'from', value: startOfDay(selectedDate) })
     }
 
     const onEndCancel = () => {
@@ -28,7 +28,7 @@ export const DateFilter = () => {
 
     const onEndConfirm = (selectedDate: Date) => {
         setShowEndDate(false)
-        handleFilters({ key: 'to', value: selectedDate })
+        handleFilters({ key: 'to', value: endOfDay(selectedDate) })
     }
 
     const formatDate = (date?: Date) => {
