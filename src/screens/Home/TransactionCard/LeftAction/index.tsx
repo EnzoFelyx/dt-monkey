@@ -17,10 +17,12 @@ export const LeftAction: FC<Params> = ({ transaction }) => {
     const { openBottomSheet } = useBottomSheetContext()
 
     return (
-        <Pressable onPress={() => {
-            openBottomSheet(<EditTransaction transaction={transaction}/>, 1)
-        }}>
-            <View className="h-[140] bg-accent-blue-dark w-[80] rounded-l-[6] items-center justify-center">
+        <Pressable
+            onPress={() => {
+                openBottomSheet(<EditTransaction transaction={transaction}/>, 1)
+            }}
+        >
+            <View className="h-full bg-accent-blue-dark w-[80] rounded-l-[6] items-center justify-center">
                 <MaterialIcons name="edit" color={colors.white} size={30} />
             </View>
         </Pressable>

@@ -47,7 +47,7 @@ export const RightAction: FC<Props> = ({ transactionID }) => {
             <TouchableOpacity
                 activeOpacity={0.8}
                 onPress={showModal}
-                className="h-[140] bg-accent-red-background-primary w-[80] rounded-r-[6] items-center justify-center"
+                className="h-full bg-accent-red-background-primary w-[80] rounded-r-[6] items-center justify-center"
             >
                 <MaterialIcons
                     name="delete-outline"
