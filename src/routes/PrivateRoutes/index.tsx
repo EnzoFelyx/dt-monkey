@@ -16,6 +16,8 @@ export const PrivateRoutes = () => {
         <TransactionContextProvide>
             <BottomSheetProvider>
                 <PrivateStack.Navigator
+                    // Com as telas nativas ativas, o react-native-screens ignora o StatusBar do app
+                    detachInactiveScreens={false}
                     screenOptions={{
                         headerShown: false
                     }}
