@@ -50,7 +50,7 @@ export const BottomSheetProvider: FC<PropsWithChildren> = ({ children }) => {
 
             {
                 isOpen && (
-                    <TouchableWithoutFeedback onPress={closeBottomSheet}>
+                    <TouchableWithoutFeedback onPress={closeBottomSheet} accessible={false}>
                         <View className="absolute inset-0 bottom-0 bg-black/70 z-1" />
                     </TouchableWithoutFeedback>
                 )
@@ -58,6 +58,8 @@ export const BottomSheetProvider: FC<PropsWithChildren> = ({ children }) => {
 
             <BottomSheet
                 ref={bottomSheetRef}
+                // Sem isto o painel vira um elemento só para o leitor de tela
+                accessible={false}
                 index={index}
                 snapPoints={snapPoints}
                 onClose={() => setContent(null)}

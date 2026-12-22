@@ -18,6 +18,8 @@ export const LeftAction: FC<Params> = ({ transaction }) => {
 
     return (
         <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Editar"
             onPress={() => {
                 openBottomSheet(<EditTransaction transaction={transaction}/>, 1)
             }}

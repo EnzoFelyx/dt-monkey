@@ -79,7 +79,7 @@ export const EditTransaction: FC<Props> = ({ transaction: transactionToUpdate })
                 <Text className="text-white text-xl font-bold">
                     Editar transação
                 </Text>
-                <TouchableOpacity onPress={closeBottomSheet}>
+                <TouchableOpacity onPress={closeBottomSheet} accessibilityRole="button" accessibilityLabel="Fechar">
                     <MaterialIcons name="close" color={colors.gray[700]} size={20} />
                 </TouchableOpacity>
             </View>

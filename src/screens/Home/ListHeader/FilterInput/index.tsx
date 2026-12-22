@@ -44,7 +44,7 @@ export const FilterInput = () => {
                     {pagination.totalRows} {pagination.totalRows === 1 ? "Item" : "Items"}
                 </Text>
             </View>
-            <TouchableOpacity className="flex-row items-center justify-between h-16">
+            <View className="flex-row items-center justify-between h-16">
                 <TextInput
                     className="h-[50] text-white w-full bg-background-primary text-lg pl-4"
                     placeholderTextColor={colors.gray[600]}
@@ -55,6 +55,8 @@ export const FilterInput = () => {
                 <TouchableOpacity
                     onPress={() => openBottomSheet(<TransactionsFilter />, 1)}
                     className="absolute right-0"
+                    accessibilityRole="button"
+                    accessibilityLabel="Filtrar"
                 >
                     <MaterialIcons
                         name="filter-list"
@@ -63,7 +65,7 @@ export const FilterInput = () => {
                         className="mr-3"
                     />
                 </TouchableOpacity>
-            </TouchableOpacity>
+            </View>
         </View>
     )
 }

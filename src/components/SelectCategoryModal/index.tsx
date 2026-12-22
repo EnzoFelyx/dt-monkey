@@ -43,7 +43,7 @@ export const SelectCategoryModal = ({ selectedCategory, onSelect }: Props) => {
                 transparent
                 animationType="slide"
             >
-                <TouchableWithoutFeedback onPress={handleModal}>
+                <TouchableWithoutFeedback onPress={handleModal} accessible={false}>
                     <View className="flex-1 justify-center items-center bg-black/50">
                         <View className="w-[90%] bg-background-secondary p-4 rounded-xl">
                             <Text className="text-white text-lg mb-4">

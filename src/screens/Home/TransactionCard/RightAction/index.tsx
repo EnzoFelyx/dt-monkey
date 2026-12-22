@@ -47,6 +47,8 @@ export const RightAction: FC<Props> = ({ transactionID }) => {
             <TouchableOpacity
                 activeOpacity={0.8}
                 onPress={showModal}
+                accessibilityRole="button"
+                accessibilityLabel="Apagar"
                 className="h-full bg-accent-red-background-primary w-[80] rounded-r-[6] items-center justify-center"
             >
                 <MaterialIcons

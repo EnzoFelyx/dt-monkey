@@ -44,7 +44,7 @@ export const TransactionsFilter = () => {
         <View className="flex-1 bg-gray[1000] p-6">
             <View className="flex-row justify-between">
                 <Text className="text-xl font-bold mb-5 text-white">Filtrar transações</Text>
-                <TouchableOpacity onPress={closeBottomSheet}>
+                <TouchableOpacity onPress={closeBottomSheet} accessibilityRole="button" accessibilityLabel="Fechar">
                     <MaterialIcons name="close" size={20} color={colors.gray[600]} />
                 </TouchableOpacity>
             </View>
