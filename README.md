@@ -113,6 +113,14 @@ src/
 
 ## Próximos Passos
 
+São objetivos de longo prazo: este é um projeto de demonstração, e é para cá que eu o levaria.
+
+- **Máquina do tempo do dinheiro** — simular "e se eu financiar um carro?" e comparar o saldo daqui a 1, 5 e 10 anos.
+- **Finanças no piloto automático** — as transações chegam do banco pelo Open Finance, e a IA organiza as categorias.
+- **Converse com o seu dinheiro** — perguntar "quanto gastei com delivery desde março?" e receber um aviso antes de o mês apertar.
+
+### Lacunas conhecidas
+
 - **Endereço da API por variável de ambiente** (`EXPO_PUBLIC_API_URL`), em vez de editar o código para rodar no Android
 - **Testes** para os serviços e para os filtros do contexto de transações
 - **Build distribuível** com EAS Build, gerando um APK para download direto
