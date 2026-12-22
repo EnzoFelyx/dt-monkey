@@ -21,6 +21,11 @@ export const FilterInput = () => {
         return () => clearTimeout(handler)
     }, [text])
 
+    // "Limpar Filtros" zera a busca no contexto, e o campo acompanha
+    useEffect(() => {
+        if (!searchText) setText("")
+    }, [searchText])
+
     useEffect(() => {
         (async () => {
             try {

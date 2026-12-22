@@ -101,6 +101,7 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
         const transactionsResponse = await transactionService.getTransactions({
             page: 1,
             perPage: page * perPage,
+            searchText,
             ...filters,
             categoryIds
         })
@@ -112,7 +113,7 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
             totalPages: transactionsResponse.totalPages,
             totalRows: transactionsResponse.totalRows
         })
-    }, [pagination, filters, categoryIds])
+    }, [pagination, searchText, filters, categoryIds])
 
     const fetchCategories = async () => {
         const categoriesResponse = await transactionService.getTransactionCategories()
