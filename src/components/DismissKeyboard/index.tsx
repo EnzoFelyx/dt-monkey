@@ -7,7 +7,7 @@ export const DismissKeyboard: FC<PropsWithChildren> = ({
 }) => {
     return (
         <SafeAreaView className="flex-1 bg-background-primary">
-            <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+            <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
                 <KeyboardAvoidingView behavior="padding" className="flex-1">
                     <ScrollView showsVerticalScrollIndicator={false}>
                         {children}

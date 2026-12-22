@@ -72,7 +72,7 @@ export const NewTransaction = () => {
                 <Text className="text-white text-xl font-bold">
                     Nova transação
                 </Text>
-                <TouchableOpacity onPress={closeBottomSheet}>
+                <TouchableOpacity onPress={closeBottomSheet} accessibilityRole="button" accessibilityLabel="Fechar">
                     <MaterialIcons name="close" color={colors.gray[700]} size={20} />
                 </TouchableOpacity>
             </View>

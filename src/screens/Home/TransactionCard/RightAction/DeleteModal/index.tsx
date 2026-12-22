@@ -21,9 +21,10 @@ export const DeleteModal: FC<Params> = ({ visible, hideModal, handleDeleteTransa
             >
                 <TouchableWithoutFeedback
                     onPress={hideModal}
+                    accessible={false}
                 >
                     <View className="flex-1 items-center justify-center bg-black/50">
-                        <TouchableWithoutFeedback onPress={(e) => e.stopPropagation}>
+                        <TouchableWithoutFeedback onPress={(e) => e.stopPropagation} accessible={false}>
                             <View className="m-5 bg-background-secondary rounded-[16] p-8 items-center shadow-lg w-[90%] h-[322] z-9">
                                 <View className="w-full flex-row justify-between items-center border-b border-gray-300 pb-6">
                                     <View className="flex-row gap-6 items-center">
@@ -35,7 +36,7 @@ export const DeleteModal: FC<Params> = ({ visible, hideModal, handleDeleteTransa
                                         />
                                         <Text className="text-white text-xl">Apagar transação?</Text>
                                     </View>
-                                    <TouchableOpacity onPress={hideModal}>
+                                    <TouchableOpacity onPress={hideModal} accessibilityRole="button" accessibilityLabel="Fechar">
                                         <MaterialIcons
                                             name="close"
                                             color={colors.gray[700]}
@@ -57,6 +58,7 @@ export const DeleteModal: FC<Params> = ({ visible, hideModal, handleDeleteTransa
                                     <TouchableOpacity
                                         className="w-[100] bg-none bg-accent-red-background-primary items-center justify-center p-3 rounded-[6]"
                                         onPress={handleDeleteTransaction}
+                                        disabled={loading}
                                     >
                                         <Text className="text-white">
                                             {loading ? <ActivityIndicator /> : "Apagar"}

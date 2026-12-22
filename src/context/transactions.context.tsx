@@ -39,6 +39,7 @@ export type TransactionContextType = {
     categories: TransactionCategory[]
     createNewTransaction: (transaction: createTransaction) => Promise<void>
     updateTransaction: (transaction: updateTransaction) => Promise<void>
+    deleteTransaction: (transactionId: number) => Promise<void>
     fetchTransactions: (params: FetchTransactionParams) => Promise<void>
     totalTransactions: TotalTransaction
     transactions: Transaction[]
@@ -100,6 +101,7 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
         const transactionsResponse = await transactionService.getTransactions({
             page: 1,
             perPage: page * perPage,
+            searchText,
             ...filters,
             categoryIds
         })
@@ -108,10 +110,11 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
         setPagination({
             ...pagination,
             page,
-            totalPages: transactionsResponse.totalPages,
+            // A API calcula o total com o perPage ampliado acima, então é refeito com o da lista
+            totalPages: Math.ceil(transactionsResponse.totalRows / perPage),
             totalRows: transactionsResponse.totalRows
         })
-    }, [pagination, filters, categoryIds])
+    }, [pagination, searchText, filters, categoryIds])
 
     const fetchCategories = async () => {
         const categoriesResponse = await transactionService.getTransactionCategories()
@@ -125,6 +128,11 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
 
     const updateTransaction = async (transaction: updateTransaction) => {
         await transactionService.updateTranasction(transaction)
+        await refreshTransaction()
+    }
+
+    const deleteTransaction = async (transactionId: number) => {
+        await transactionService.deleteTransaction(transactionId)
         await refreshTransaction()
     }
 
@@ -196,6 +204,7 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
                 categories,
                 createNewTransaction,
                 updateTransaction,
+                deleteTransaction,
                 fetchTransactions,
                 totalTransactions,
                 refreshTransaction,

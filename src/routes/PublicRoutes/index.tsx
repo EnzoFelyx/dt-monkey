@@ -13,6 +13,8 @@ export const PublicRoutes = () => {
 
     return (
         <PublickStack.Navigator
+            // Com as telas nativas ativas, o react-native-screens ignora o StatusBar do app
+            detachInactiveScreens={false}
             screenOptions={{
                 headerShown: false
             }}

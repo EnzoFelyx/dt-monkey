@@ -44,7 +44,7 @@ export const Input = <T extends FieldValues>({
                             {label}
                         </Text>
                     )}
-                    <TouchableOpacity className="flex-row items-center justify-between border-b-[1px] border-gray-600 px-3 py-2 h-16">
+                    <View className="flex-row items-center justify-between border-b-[1px] border-gray-600 px-3 py-2 h-16">
                         {
                             leftIconName && (
                                 <MaterialIcons
@@ -65,11 +65,17 @@ export const Input = <T extends FieldValues>({
                             secureTextEntry={showPassword}
                             autoCapitalize="none"
                             ref={inputRef}
+                            accessibilityLabel={label}
                             {...rest}
                         />
 
                         {secureTextEntry && (
-                            <TouchableOpacity className="p-1" onPress={() => setShowPassword((value) => !value)}>
+                            <TouchableOpacity
+                                className="p-1"
+                                onPress={() => setShowPassword((value) => !value)}
+                                accessibilityRole="button"
+                                accessibilityLabel={showPassword ? "Mostrar senha" : "Ocultar senha"}
+                            >
                                 <MaterialIcons
                                     name={showPassword ? "visibility" : "visibility-off"}
                                     color={colors.gray[600]}
@@ -77,7 +83,7 @@ export const Input = <T extends FieldValues>({
                                 />
                             </TouchableOpacity>
                         )}
-                    </TouchableOpacity>
+                    </View>
                     {error &&
                         <ErrorMessage>{error.message}</ErrorMessage>
                     }
