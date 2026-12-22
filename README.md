@@ -39,7 +39,7 @@ O estado global é organizado em quatro Context APIs, cada uma com uma responsab
 | React Navigation | ^7.12.3 | Navegação em pilha, com rotas públicas e privadas |
 | NativeWind | ^4.2.3 | Estilo utilitário com Tailwind |
 | React Hook Form + Yup | ^7.72.1 / ^1.7.1 | Formulários e validação por schema |
-| Axios | ^1.15.1 | Cliente HTTP, com token injetado por interceptor |
+| Axios | ^1.20.0 | Cliente HTTP, com token injetado por interceptor |
 | Gorhom Bottom Sheet | ^5.2.10 | Formulário de criação e edição de transação |
 | Reanimated + Gesture Handler | 4.7.1 / ~3.3.0 | Swipe nos cards e animações |
 | AsyncStorage | 2.2.0 | Persistência da sessão |
