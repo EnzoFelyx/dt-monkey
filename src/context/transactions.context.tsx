@@ -110,7 +110,8 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
         setPagination({
             ...pagination,
             page,
-            totalPages: transactionsResponse.totalPages,
+            // A API calcula o total com o perPage ampliado acima, então é refeito com o da lista
+            totalPages: Math.ceil(transactionsResponse.totalRows / perPage),
             totalRows: transactionsResponse.totalRows
         })
     }, [pagination, searchText, filters, categoryIds])
