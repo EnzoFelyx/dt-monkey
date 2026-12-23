@@ -69,7 +69,11 @@ cd dt-monkey
 yarn
 ```
 
-O endereço da API fica em [dt-money.ts](src/shared/api/dt-money.ts). No iOS o padrão é `http://localhost:3001`; no Android, troque `YOUR_IP` pelo IP local da sua máquina.
+No simulador do iOS e no emulador do Android, o app já encontra a API da sua máquina. Num celular físico, ou com a API em outro endereço, copie o [.env.example](.env.example) para `.env` e ajuste o endereço:
+
+```bash
+EXPO_PUBLIC_API_URL=http://SEU_IP:3001
+```
 
 ### Execução
 
@@ -132,7 +136,6 @@ São objetivos de longo prazo: este é um projeto de demonstração, e é para c
 
 ### Lacunas conhecidas
 
-- **Endereço da API por variável de ambiente** (`EXPO_PUBLIC_API_URL`), em vez de editar o código para rodar no Android
 - **Build distribuível** com EAS Build, gerando um APK para download direto
 
 ## Autor

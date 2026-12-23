@@ -7,6 +7,7 @@ import { createPage, createTransactionFixture } from "@/shared/testing/fixtures"
 import { render, screen, userEvent } from "@testing-library/react-native"
 import { ReactElement } from "react"
 import { EditTransaction } from "../LeftAction/EditTransaction"
+import { LeftAction } from "../LeftAction"
 import { RightAction } from "../RightAction"
 
 jest.useFakeTimers()
@@ -54,6 +55,16 @@ describe("excluir", () => {
         expect(api.requestsTo("DELETE /transaction/1")).toHaveLength(0)
     })
 
+    it("fecha a confirmação quando apagou mas a lista não atualizou", async () => {
+        api.on("DELETE /transaction/1", () => undefined)
+        api.on("GET /transaction", () => { throw new FakeApiFailure() })
+
+        await userEvent.press(screen.getByText("Apagar"))
+
+        expect(await screen.findByText("Transação apagada, mas a lista não atualizou")).toBeOnTheScreen()
+        expect(screen.queryByText("Apagar transação?")).not.toBeOnTheScreen()
+    })
+
     it("mostra o erro da API e mantém a confirmação aberta", async () => {
         api.on("DELETE /transaction/1", () => { throw new FakeApiFailure(500, "Erro interno") })
 
@@ -62,6 +73,16 @@ describe("excluir", () => {
         expect(await screen.findByText("Erro interno")).toBeOnTheScreen()
         expect(screen.getByText("Apagar transação?")).toBeOnTheScreen()
     })
+})
+
+it("recolhe o card ao abrir a edição", async () => {
+    const closeActions = jest.fn()
+    await renderAction(<LeftAction transaction={bakery} closeActions={closeActions} />)
+
+    await userEvent.press(screen.getByLabelText("Editar"))
+
+    expect(closeActions).toHaveBeenCalledTimes(1)
+    expect(screen.getByText("Editar transação")).toBeOnTheScreen()
 })
 
 describe("editar", () => {

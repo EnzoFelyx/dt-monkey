@@ -69,7 +69,11 @@ cd dt-monkey
 yarn
 ```
 
-The API address lives in [dt-money.ts](src/shared/api/dt-money.ts). On iOS the default is `http://localhost:3001`; on Android, replace `YOUR_IP` with your machine's local IP.
+On the iOS simulator and the Android emulator, the app already finds the API on your machine. On a physical phone, or with the API at another address, copy [.env.example](.env.example) to `.env` and set the address:
+
+```bash
+EXPO_PUBLIC_API_URL=http://YOUR_IP:3001
+```
 
 ### Running
 
@@ -132,7 +136,6 @@ These are long-term goals: this is a demo project, and this is where I would tak
 
 ### Known gaps
 
-- **API address from an environment variable** (`EXPO_PUBLIC_API_URL`) instead of editing code to run on Android
 - **Distributable build** with EAS Build, producing an APK for direct download
 
 ## Author

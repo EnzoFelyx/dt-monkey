@@ -1,6 +1,7 @@
 import { createContext, FC, PropsWithChildren, useCallback, useContext, useRef, useState } from "react";
 import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { Keyboard, TouchableWithoutFeedback, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from "@/shared/colors";
 
 interface BottomSheetContextType {
@@ -11,6 +12,8 @@ interface BottomSheetContextType {
 export const BottomSheetContext = createContext({} as BottomSheetContextType)
 
 export const BottomSheetProvider: FC<PropsWithChildren> = ({ children }) => {
+
+    const { top } = useSafeAreaInsets()
 
     const [content, setContent] = useState<React.ReactNode | null>(null)
 
@@ -67,6 +70,10 @@ export const BottomSheetProvider: FC<PropsWithChildren> = ({ children }) => {
                 onClose={() => setContent(null)}
                 style={{ zIndex: 2 }}
                 enablePanDownToClose
+                // Ao subir com o teclado, o painel para antes da barra de status
+                topInset={top}
+                // Quando o teclado fecha, o painel volta à altura de antes
+                keyboardBlurBehavior="restore"
                 onChange={handleSheetChanges}
                 backgroundStyle={{
                     backgroundColor: colors["background-secondary"],

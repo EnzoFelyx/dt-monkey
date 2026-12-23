@@ -29,7 +29,9 @@ export const TransactionCard: FC<Params> = ({ transaction }) => {
                 marginBottom: 16,
             }}
             renderRightActions={() => <RightAction transactionID={transaction.id} />}
-            renderLeftActions={() => <LeftAction transaction={transaction} />}
+            renderLeftActions={(_progress, _translation, { close }) => (
+                <LeftAction transaction={transaction} closeActions={close} />
+            )}
             overshootRight={false}
             overshootLeft={false}
         >

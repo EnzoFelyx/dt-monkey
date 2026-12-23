@@ -3,9 +3,11 @@ import { useSnackbarContext } from "@/context/snackbar.context"
 import { colors } from "@/shared/colors"
 import { useErrorHandler } from "@/shared/hooks/useErrorHandler"
 import { createTransaction } from "@/shared/interfaces/https/create-transaction"
+import { ListRefreshError } from "@/shared/helpers/ListRefreshError"
 import { MaterialIcons } from "@expo/vector-icons"
+import { BottomSheetTextInput } from "@gorhom/bottom-sheet"
 import { FC, useState } from "react"
-import { ActivityIndicator, Text, TextInput, TouchableOpacity, View } from "react-native"
+import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native"
 import CurrencyInput from "react-native-currency-input"
 import * as Yup from "yup"
 import { Button } from "../Button"
@@ -63,6 +65,8 @@ export const TransactionForm: FC<Props> = ({
                 })
                 setValidationErrors(errors)
             } else {
+                // Já foi gravada: com o painel aberto, a pessoa poderia gravar de novo
+                if (error instanceof ListRefreshError) closeBottomSheet()
                 handleError(error, failureMessage)
             }
         } finally {
@@ -80,7 +84,8 @@ export const TransactionForm: FC<Props> = ({
             </View>
 
             <View className="flex-1 mt-8 mb-8">
-                <TextInput
+                {/* Com este campo, o painel sobe junto com o teclado */}
+                <BottomSheetTextInput
                     placeholder="Descrição"
                     placeholderTextColor={colors.gray[700]}
                     value={transaction.description}
@@ -90,6 +95,7 @@ export const TransactionForm: FC<Props> = ({
                 {validationErrors.description && <ErrorMessage>{validationErrors.description}</ErrorMessage>}
 
                 <CurrencyInput
+                    renderTextInput={props => <BottomSheetTextInput {...props} />}
                     placeholder="Valor"
                     prefix="R$ "
                     delimiter="."

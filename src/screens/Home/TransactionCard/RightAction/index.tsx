@@ -1,5 +1,6 @@
 import { colors } from "@/shared/colors"
 import { useErrorHandler } from "@/shared/hooks/useErrorHandler"
+import { ListRefreshError } from "@/shared/helpers/ListRefreshError"
 import { MaterialIcons } from "@expo/vector-icons"
 import { FC, useState } from "react"
 import { TouchableOpacity } from "react-native"
@@ -35,6 +36,7 @@ export const RightAction: FC<Props> = ({ transactionID }) => {
                 messageType: "SUCCESS"
             })
         } catch (error) {
+            if (error instanceof ListRefreshError) hideModal()
             handleError(error, "Falha ao deletar a transação")
         } finally {
             setLoading(false)
