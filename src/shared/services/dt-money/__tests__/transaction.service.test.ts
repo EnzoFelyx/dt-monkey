@@ -34,6 +34,17 @@ describe("getTransactions", () => {
         })
     })
 
+    it("envia uma data inicial antiga quando o filtro só tem a final", async () => {
+        api.on("GET /transaction", () => createPage([]))
+        const to = new Date("2026-04-01T02:59:59.999Z")
+
+        await transactionService.getTransactions({ page: 1, perPage: 15, to })
+
+        const [{ url }] = api.requestsTo("GET /transaction")
+        expect(url.searchParams.get("from")).toBe("1970-01-01T00:00:00.000Z")
+        expect(url.searchParams.get("to")).toBe(to.toISOString())
+    })
+
     it("repete o parâmetro para cada categoria, como a API espera", async () => {
         api.on("GET /transaction", () => createPage([]))
 

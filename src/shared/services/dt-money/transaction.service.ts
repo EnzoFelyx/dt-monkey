@@ -14,9 +14,12 @@ export const createNewTransaction = async (transaction: createTransaction) => {
     await dtMoneyAPI.post("/transaction", transaction)
 }
 
-export const getTransactions = async (params: GetTransactionParams): Promise<GetTransactionResponse> => {
+const OLDEST_DATE = new Date(0)
+
+export const getTransactions = async ({ from, ...params }: GetTransactionParams): Promise<GetTransactionResponse> => {
     const { data } = await dtMoneyAPI.get<GetTransactionResponse>("/transaction", {
-        params,
+        // A API não devolve nada quando recebe só a data final, então a inicial vai junto
+        params: { ...params, from: from ?? (params.to && OLDEST_DATE) },
         paramsSerializer: (params) => qs.stringify(params, { arrayFormat: "repeat" })
     })
     return data
