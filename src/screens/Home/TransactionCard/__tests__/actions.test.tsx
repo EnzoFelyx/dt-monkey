@@ -55,6 +55,16 @@ describe("excluir", () => {
         expect(api.requestsTo("DELETE /transaction/1")).toHaveLength(0)
     })
 
+    it("fecha a confirmação quando apagou mas a lista não atualizou", async () => {
+        api.on("DELETE /transaction/1", () => undefined)
+        api.on("GET /transaction", () => { throw new FakeApiFailure() })
+
+        await userEvent.press(screen.getByText("Apagar"))
+
+        expect(await screen.findByText("Transação apagada, mas a lista não atualizou")).toBeOnTheScreen()
+        expect(screen.queryByText("Apagar transação?")).not.toBeOnTheScreen()
+    })
+
     it("mostra o erro da API e mantém a confirmação aberta", async () => {
         api.on("DELETE /transaction/1", () => { throw new FakeApiFailure(500, "Erro interno") })
 

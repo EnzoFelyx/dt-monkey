@@ -161,6 +161,14 @@ describe("filtros", () => {
 })
 
 describe("nova transação", () => {
+    const fillForm = async () => {
+        await userEvent.type(screen.getByPlaceholderText("Descrição"), "Mercado")
+        await userEvent.type(screen.getByPlaceholderText("Valor"), "8000")
+        await userEvent.press(screen.getByText("Categoria"))
+        await userEvent.press(screen.getAllByText("Alimentação").at(-1)!)
+        await userEvent.press(screen.getAllByText("Saída").at(-1)!)
+    }
+
     beforeEach(async () => {
         await renderApp(session)
         await screen.findByText("Salário")
@@ -183,11 +191,7 @@ describe("nova transação", () => {
         const market = createTransactionFixture({ id: 3, description: "Mercado" })
         api.on("POST /transaction", () => undefined)
 
-        await userEvent.type(screen.getByPlaceholderText("Descrição"), "Mercado")
-        await userEvent.type(screen.getByPlaceholderText("Valor"), "8000")
-        await userEvent.press(screen.getByText("Categoria"))
-        await userEvent.press(screen.getAllByText("Alimentação").at(-1)!)
-        await userEvent.press(screen.getAllByText("Saída").at(-1)!)
+        await fillForm()
         api.on(LIST, () => createPage([market, bakery, salary]))
         await userEvent.press(screen.getByText("Registrar"))
 
@@ -196,5 +200,26 @@ describe("nova transação", () => {
         expect(api.requestsTo("POST /transaction")[0].body).toEqual(
             { description: "Mercado", value: 80, categoryId: 1, typeId: TransactionTypes.EXPENSE }
         )
+    })
+
+    it("fecha o painel quando salvou mas a lista não atualizou, para não salvar de novo", async () => {
+        api.on("POST /transaction", () => undefined)
+        await fillForm()
+        api.on(LIST, () => { throw new FakeApiFailure() })
+
+        await userEvent.press(screen.getByText("Registrar"))
+
+        expect(await screen.findByText("Transação salva, mas a lista não atualizou")).toBeOnTheScreen()
+        expect(screen.queryByText("Registrar")).not.toBeOnTheScreen()
+    })
+
+    it("mantém o painel aberto quando não salvou", async () => {
+        api.on("POST /transaction", () => { throw new FakeApiFailure(500, "Erro interno") })
+        await fillForm()
+
+        await userEvent.press(screen.getByText("Registrar"))
+
+        expect(await screen.findByText("Erro interno")).toBeOnTheScreen()
+        expect(screen.getByText("Registrar")).toBeOnTheScreen()
     })
 })

@@ -1,3 +1,4 @@
+import { ListRefreshError } from "@/shared/helpers/ListRefreshError"
 import { createTransaction } from "@/shared/interfaces/https/create-transaction"
 import { Filters, GetTransactionParams, Pagination } from "@/shared/interfaces/https/get-transaction-resquet"
 import { TransactionCategory } from "@/shared/interfaces/https/transaction-category-response"
@@ -134,19 +135,27 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
         setCategories(categoriesResponse)
     }
 
+    const refreshAfterChange = async (failureMessage: string) => {
+        try {
+            await refreshTransaction()
+        } catch {
+            throw new ListRefreshError(failureMessage)
+        }
+    }
+
     const createNewTransaction = async (transaction: createTransaction) => {
         await transactionService.createNewTransaction(transaction)
-        await refreshTransaction()
+        await refreshAfterChange("Transação salva, mas a lista não atualizou")
     }
 
     const updateTransaction = async (transaction: updateTransaction) => {
         await transactionService.updateTranasction(transaction)
-        await refreshTransaction()
+        await refreshAfterChange("Transação salva, mas a lista não atualizou")
     }
 
     const deleteTransaction = async (transactionId: number) => {
         await transactionService.deleteTransaction(transactionId)
-        await refreshTransaction()
+        await refreshAfterChange("Transação apagada, mas a lista não atualizou")
     }
 
     const fetchFirstPage = useCallback(async (params: Omit<GetTransactionParams, "page" | "perPage">) => {

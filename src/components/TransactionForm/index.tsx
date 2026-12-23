@@ -3,6 +3,7 @@ import { useSnackbarContext } from "@/context/snackbar.context"
 import { colors } from "@/shared/colors"
 import { useErrorHandler } from "@/shared/hooks/useErrorHandler"
 import { createTransaction } from "@/shared/interfaces/https/create-transaction"
+import { ListRefreshError } from "@/shared/helpers/ListRefreshError"
 import { MaterialIcons } from "@expo/vector-icons"
 import { BottomSheetTextInput } from "@gorhom/bottom-sheet"
 import { FC, useState } from "react"
@@ -64,6 +65,8 @@ export const TransactionForm: FC<Props> = ({
                 })
                 setValidationErrors(errors)
             } else {
+                // Já foi gravada: com o painel aberto, a pessoa poderia gravar de novo
+                if (error instanceof ListRefreshError) closeBottomSheet()
                 handleError(error, failureMessage)
             }
         } finally {
