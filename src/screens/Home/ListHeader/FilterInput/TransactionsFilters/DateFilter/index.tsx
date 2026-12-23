@@ -44,7 +44,13 @@ export const DateFilter: FC<FilterFieldProps> = ({ filters, onChange }) => {
               <Text className="text-base font-medium mb-5 text-gray-600">Data</Text>
             <View className="flex-row justify-between mb-6">
                 <View className="w-[48%]">
-                    <TouchableOpacity onPress={() => setShowStartDate(true)} className="rounded-md p-2 border-b border-gray-800">
+                    <TouchableOpacity
+                        onPress={() => setShowStartDate(true)}
+                        className="rounded-md p-2 border-b border-gray-800"
+                        accessibilityRole="button"
+                        accessibilityLabel="De"
+                        accessibilityValue={{ text: formatDate(filters.from) }}
+                    >
                         <Text className={clsx("text-lg", filters.from ? "text-white" : "text-gray-700")}>
                             {formatDate(filters.from) || "De"}
                         </Text>
@@ -52,7 +58,13 @@ export const DateFilter: FC<FilterFieldProps> = ({ filters, onChange }) => {
                 </View>
 
                 <View className="w-[48%]">
-                    <TouchableOpacity onPress={() => setShowEndDate(true)} className="rounded-md p-2 border-b border-gray-800">
+                    <TouchableOpacity
+                        onPress={() => setShowEndDate(true)}
+                        className="rounded-md p-2 border-b border-gray-800"
+                        accessibilityRole="button"
+                        accessibilityLabel="Para"
+                        accessibilityValue={{ text: formatDate(filters.to) }}
+                    >
                         <Text className={clsx("text-lg", filters.to ? "text-white" : "text-gray-700")}>
                             {formatDate(filters.to) || "Para"}
                         </Text>

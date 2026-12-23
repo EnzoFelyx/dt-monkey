@@ -32,6 +32,9 @@ export const Button: FC<PropsWithChildren<ButtonParams>> = ({
                     "bg-none border-[1px] border-accent-brand": !isFill
                 }
             )}
+            accessibilityRole="button"
+            // Sem o rótulo, o leitor de tela também lê o ícone
+            accessibilityLabel={typeof children === "string" ? children : undefined}
             {...rest}
         >
             <Text className={clsx("text-base",

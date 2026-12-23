@@ -32,6 +32,9 @@ export const SelectCategoryModal = ({ selectedCategory, onSelect }: Props) => {
             <TouchableOpacity
                 className="h-[50] bg-background-primary my-2 rounded-[6] pl-4 justify-center"
                 onPress={handleModal}
+                accessibilityRole="button"
+                accessibilityLabel="Categoria"
+                accessibilityValue={{ text: selected?.name }}
             >
                 <Text className={clsx("text-lg", selected ? "text-white" : "text-gray-700")}>
                     {selected?.name ?? "Categoria"}
@@ -56,6 +59,9 @@ export const SelectCategoryModal = ({ selectedCategory, onSelect }: Props) => {
                                     <TouchableOpacity
                                         className="flex-row items-center bg-gray-800 rounded-lg mb-2 p-4"
                                         onPress={() => handleSelete(item.id)}
+                                        accessibilityRole="button"
+                                        accessibilityLabel={item.name}
+                                        accessibilityState={{ selected: selected?.id === item.id }}
                                     >
                                         <Checkbox
                                             className="mr-2"
