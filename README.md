@@ -4,7 +4,7 @@ Aplicativo mobile de controle financeiro em React Native, com autenticação JWT
 
 **Português** · [English](README.en.md)
 
-![Expo](https://img.shields.io/badge/Expo-54-000020?logo=expo&logoColor=white)
+![Expo](https://img.shields.io/badge/Expo-58-000020?logo=expo&logoColor=white)
 ![React Native](https://img.shields.io/badge/React_Native-0.88-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
 ![NativeWind](https://img.shields.io/badge/NativeWind-4.2-38BDF8?logo=tailwindcss&logoColor=white)
@@ -49,7 +49,7 @@ O estado global é organizado em quatro Context APIs, cada uma com uma responsab
 
 ### Pré-requisitos
 
-- [Node.js](https://nodejs.org/en/) 18 ou superior
+- [Node.js](https://nodejs.org/en/) 22.13 ou superior
 - [Yarn](https://yarnpkg.com/) ou npm
 - [Android Studio](https://developer.android.com/studio) ou [Xcode](https://developer.apple.com/xcode/) (iOS apenas em macOS)
 
