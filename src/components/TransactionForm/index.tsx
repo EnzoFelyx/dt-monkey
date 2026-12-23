@@ -4,8 +4,9 @@ import { colors } from "@/shared/colors"
 import { useErrorHandler } from "@/shared/hooks/useErrorHandler"
 import { createTransaction } from "@/shared/interfaces/https/create-transaction"
 import { MaterialIcons } from "@expo/vector-icons"
+import { BottomSheetTextInput } from "@gorhom/bottom-sheet"
 import { FC, useState } from "react"
-import { ActivityIndicator, Text, TextInput, TouchableOpacity, View } from "react-native"
+import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native"
 import CurrencyInput from "react-native-currency-input"
 import * as Yup from "yup"
 import { Button } from "../Button"
@@ -80,7 +81,8 @@ export const TransactionForm: FC<Props> = ({
             </View>
 
             <View className="flex-1 mt-8 mb-8">
-                <TextInput
+                {/* Com este campo, o painel sobe junto com o teclado */}
+                <BottomSheetTextInput
                     placeholder="Descrição"
                     placeholderTextColor={colors.gray[700]}
                     value={transaction.description}
@@ -90,6 +92,7 @@ export const TransactionForm: FC<Props> = ({
                 {validationErrors.description && <ErrorMessage>{validationErrors.description}</ErrorMessage>}
 
                 <CurrencyInput
+                    renderTextInput={props => <BottomSheetTextInput {...props} />}
                     placeholder="Valor"
                     prefix="R$ "
                     delimiter="."
