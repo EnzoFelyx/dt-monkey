@@ -1,4 +1,6 @@
-import { createContext, FC, PropsWithChildren, useContext, useState } from "react";
+import { createContext, FC, PropsWithChildren, useContext, useEffect, useRef, useState } from "react";
+
+const VISIBLE_TIME_MS = 3000
 
 export type SnackbarMessageType = "ERROR" | "SUCCESS"
 
@@ -20,13 +22,19 @@ export const SnackbarContextProvider: FC<PropsWithChildren> = ({ children }) => 
     const [message, setMessage] = useState<string | null>(null)
     const [type, setType] = useState<SnackbarMessageType | null>(null)
 
+    const hideTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+
+    useEffect(() => () => clearTimeout(hideTimer.current), [])
+
     const notify = ({message, messageType}: NotifyMessageParms) => {
         setMessage(message)
         setType(messageType)
-        setTimeout(() => {
+        // Sem isto, o tempo do aviso anterior apagaria este antes da hora
+        clearTimeout(hideTimer.current)
+        hideTimer.current = setTimeout(() => {
             setMessage(null)
             setType(null)
-        }, 3000)
+        }, VISIBLE_TIME_MS)
     }
 
     return (
