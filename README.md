@@ -80,6 +80,16 @@ yarn ios       # executa no iOS (apenas macOS)
 yarn web       # executa na web
 ```
 
+### Testes
+
+```bash
+yarn typecheck      # checagem de tipos
+yarn test           # testes
+yarn test:coverage  # testes com cobertura
+```
+
+Os testes abrem o app com a API simulada, então não precisam do backend. A checagem de tipos e os testes também rodam no GitHub Actions a cada PR.
+
 ## Estrutura do Projeto
 
 ```
@@ -95,6 +105,7 @@ src/
 │   ├── interfaces/ # Tipagens de domínio e de HTTP
 │   ├── enums/      # Tipos de transação
 │   ├── helpers/    # Classes e funções auxiliares
+│   ├── testing/    # API simulada e dados dos testes
 │   └── utils/      # Funções utilitárias
 └── styles/         # CSS global do Tailwind
 ```
@@ -122,7 +133,6 @@ São objetivos de longo prazo: este é um projeto de demonstração, e é para c
 ### Lacunas conhecidas
 
 - **Endereço da API por variável de ambiente** (`EXPO_PUBLIC_API_URL`), em vez de editar o código para rodar no Android
-- **Testes** para os serviços e para os filtros do contexto de transações
 - **Build distribuível** com EAS Build, gerando um APK para download direto
 
 ## Autor

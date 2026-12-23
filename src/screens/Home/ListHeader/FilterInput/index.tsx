@@ -1,6 +1,7 @@
 import { useBottomSheetContext } from "@/context/bottomsheet.context"
 import { useTransactionContext } from "@/context/transactions.context"
 import { colors } from "@/shared/colors"
+import { useErrorHandler } from "@/shared/hooks/useErrorHandler"
 import { MaterialIcons } from "@expo/vector-icons"
 import { useEffect, useState } from "react"
 import { Text, TextInput, TouchableOpacity, View } from "react-native"
@@ -9,6 +10,8 @@ import { TransactionsFilter } from "./TransactionsFilters"
 export const FilterInput = () => {
 
     const { pagination, setSearchText, searchText, fetchTransactions } = useTransactionContext()
+
+    const { handleError } = useErrorHandler()
 
     const { openBottomSheet } = useBottomSheetContext()
 
@@ -29,9 +32,9 @@ export const FilterInput = () => {
     useEffect(() => {
         (async () => {
             try {
-                fetchTransactions({ page: 1 })
+                await fetchTransactions()
             } catch (error) {
-
+                handleError(error, "Não foi possível buscar as transações")
             }
         })()
     }, [searchText])
@@ -41,7 +44,7 @@ export const FilterInput = () => {
             <View className="w-full flex-row justify-between items-center mt-4 mb-3">
                 <Text className="text-white text-xl font-bold">Transações</Text>
                 <Text className="text-gray-700 text-base">
-                    {pagination.totalRows} {pagination.totalRows === 1 ? "Item" : "Items"}
+                    {pagination.totalRows} {pagination.totalRows === 1 ? "Item" : "Itens"}
                 </Text>
             </View>
             <View className="flex-row items-center justify-between h-16">

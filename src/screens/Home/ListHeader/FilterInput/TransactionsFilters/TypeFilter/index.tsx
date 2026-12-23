@@ -1,14 +1,13 @@
-import { useTransactionContext } from "@/context/transactions.context"
 import { TransactionTypes } from "@/shared/enums/transaction-types"
 import Checkbox from "expo-checkbox"
+import { FC } from "react"
 import { Text, TouchableOpacity, View } from "react-native"
+import { FilterFieldProps } from "../types"
 
-export const TypeFilter = () => {
+export const TypeFilter: FC<FilterFieldProps> = ({ filters, onChange }) => {
 
-    const { filters, handleFilters } = useTransactionContext()
-
-    const selectType = (typeId: TransactionTypes) => {
-        handleFilters({ key: "typeId", value: typeId })
+    const toggleType = (typeId: TransactionTypes) => {
+        onChange({ typeId: filters.typeId === typeId ? undefined : typeId })
     }
 
 
@@ -17,24 +16,24 @@ export const TypeFilter = () => {
             <Text className="text-base font-medium mb-5 text-gray-600">Tipo de transação</Text>
 
             <TouchableOpacity
-                onPress={() => selectType(TransactionTypes.REVENUE)}
+                onPress={() => toggleType(TransactionTypes.REVENUE)}
                 className="flex-row items-center py-2"
             >
                 <Checkbox
                     value={filters.typeId === TransactionTypes.REVENUE}
-                    onValueChange={() => selectType(TransactionTypes.REVENUE)}
+                    onValueChange={() => toggleType(TransactionTypes.REVENUE)}
                     className="mr-4"
                 />
                 <Text className="text-lg text-white">Entrada</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
-                onPress={() => selectType(TransactionTypes.EXPENSE)}
+                onPress={() => toggleType(TransactionTypes.EXPENSE)}
                 className="flex-row items-center py-2"
             >
                 <Checkbox
                     value={filters.typeId === TransactionTypes.EXPENSE}
-                    onValueChange={() => selectType(TransactionTypes.EXPENSE)}
+                    onValueChange={() => toggleType(TransactionTypes.EXPENSE)}
                     className="mr-4"
                 />
                 <Text className="text-lg text-white">Saída</Text>

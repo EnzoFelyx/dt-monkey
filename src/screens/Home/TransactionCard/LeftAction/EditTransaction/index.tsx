@@ -16,7 +16,7 @@ import { useTransactionContext } from "@/context/transactions.context"
 import { useErrorHandler } from "@/shared/hooks/useErrorHandler"
 import { Transaction } from "@/shared/interfaces/transaction-request"
 
-type ValidationErrors = Record<keyof updateTransaction, string>
+type ValidationErrors = Partial<Record<keyof updateTransaction, string>>
 
 interface Props {
     transaction: Transaction
@@ -46,6 +46,7 @@ export const EditTransaction: FC<Props> = ({ transaction: transactionToUpdate })
             ...prev,
             [key]: value
         }))
+        setValidationErrors(prev => ({ ...prev, [key]: undefined }))
     }
 
     const handleUpdateTransaction = async () => {
@@ -58,7 +59,7 @@ export const EditTransaction: FC<Props> = ({ transaction: transactionToUpdate })
             closeBottomSheet()
         } catch (error) {
             if (error instanceof Yup.ValidationError) {
-                const erros = {} as ValidationErrors
+                const erros: ValidationErrors = {}
                 error.inner.forEach(err => {
                     if (err.path) {
                         erros[err.path as keyof updateTransaction] = err.message

@@ -3,7 +3,9 @@ import { useBottomSheetContext } from "@/context/bottomsheet.context"
 import { useTransactionContext } from "@/context/transactions.context"
 import { colors } from "@/shared/colors"
 import { useErrorHandler } from "@/shared/hooks/useErrorHandler"
+import { Filters } from "@/shared/interfaces/https/get-transaction-resquet"
 import { MaterialIcons } from "@expo/vector-icons"
+import { useState } from "react"
 import { Text, TouchableOpacity, View } from "react-native"
 import { CategoryFilter } from "./CategoryFilter"
 import { DateFilter } from "./DateFilter"
@@ -13,13 +15,18 @@ export const TransactionsFilter = () => {
 
     const { closeBottomSheet } = useBottomSheetContext()
 
-    const { fetchTransactions, handleLoadings, resetFilter } = useTransactionContext()
+    const { filters: appliedFilters, applyFilters, handleLoadings, resetFilter } = useTransactionContext()
     const { handleError } = useErrorHandler()
 
-    const handleFetchTransactions = async () => {
+    // Rascunho: fechar o painel sem tocar em "Filtrar" descarta a escolha
+    const [filters, setFilters] = useState<Filters>(appliedFilters)
+
+    const changeFilters = (changes: Partial<Filters>) => setFilters((prev) => ({ ...prev, ...changes }))
+
+    const handleApplyFilters = async () => {
         try {
             handleLoadings({ key: 'refresh', value: true })
-            await fetchTransactions({ page: 1 })
+            await applyFilters(filters)
         } catch (error) {
             handleError(error, "Falha ao aplicar filtros")
         } finally {
@@ -48,9 +55,9 @@ export const TransactionsFilter = () => {
                     <MaterialIcons name="close" size={20} color={colors.gray[600]} />
                 </TouchableOpacity>
             </View>
-            <DateFilter />
-            <CategoryFilter />
-            <TypeFilter />
+            <DateFilter filters={filters} onChange={changeFilters} />
+            <CategoryFilter filters={filters} onChange={changeFilters} />
+            <TypeFilter filters={filters} onChange={changeFilters} />
 
             <View className="flex-row gap-4 mt-8">
                 <Button
@@ -62,7 +69,7 @@ export const TransactionsFilter = () => {
                     Limpar Filtros
                 </Button>
                 <Button
-                    onPress={handleFetchTransactions}
+                    onPress={handleApplyFilters}
                     widthFull={false}
                     className="flex-1"
                 >

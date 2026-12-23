@@ -78,7 +78,7 @@ export const RegisterForm = () => {
             control={control}
             name="confirmPassword"
             leftIconName="lock-outline"
-            label="Senha"
+            label="Confirmar senha"
             placeholder="Confirme sua senha"
             secureTextEntry
         />

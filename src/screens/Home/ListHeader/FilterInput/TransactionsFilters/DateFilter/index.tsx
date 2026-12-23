@@ -1,14 +1,12 @@
-import { useTransactionContext } from "@/context/transactions.context"
 import clsx from "clsx"
 import { endOfDay, format, isValid, startOfDay } from "date-fns"
 import { ptBR } from "date-fns/locale"
-import { useState } from "react"
+import { FC, useState } from "react"
 import { Text, TouchableOpacity, View } from "react-native"
 import DateTimePicker from "react-native-modal-datetime-picker"
+import { FilterFieldProps } from "../types"
 
-export const DateFilter = () => {
-
-    const { filters, handleFilters } = useTransactionContext()
+export const DateFilter: FC<FilterFieldProps> = ({ filters, onChange }) => {
 
     const [showStartDate, setShowStartDate] = useState(false)
     const [showEndDate, setShowEndDate] = useState(false)
@@ -19,7 +17,7 @@ export const DateFilter = () => {
 
     const onStartConfirm = (selectedDate: Date) => {
         setShowStartDate(false)
-        handleFilters({ key: 'from', value: startOfDay(selectedDate) })
+        onChange({ from: startOfDay(selectedDate) })
     }
 
     const onEndCancel = () => {
@@ -28,7 +26,7 @@ export const DateFilter = () => {
 
     const onEndConfirm = (selectedDate: Date) => {
         setShowEndDate(false)
-        handleFilters({ key: 'to', value: endOfDay(selectedDate) })
+        onChange({ to: endOfDay(selectedDate) })
     }
 
     const formatDate = (date?: Date) => {
