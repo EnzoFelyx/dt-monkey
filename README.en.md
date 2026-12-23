@@ -80,6 +80,16 @@ yarn ios       # run on iOS (macOS only)
 yarn web       # run on the web
 ```
 
+### Tests
+
+```bash
+yarn typecheck      # type checking
+yarn test           # tests
+yarn test:coverage  # tests with coverage
+```
+
+The tests open the app against a simulated API, so they don't need the backend. Type checking and tests also run on GitHub Actions for every PR.
+
 ## Project Structure
 
 ```
@@ -95,6 +105,7 @@ src/
 │   ├── interfaces/ # Domain and HTTP typings
 │   ├── enums/      # Transaction types
 │   ├── helpers/    # Helper classes and functions
+│   ├── testing/    # Simulated API and test data
 │   └── utils/      # Utility functions
 └── styles/         # Global Tailwind CSS
 ```
@@ -122,7 +133,6 @@ These are long-term goals: this is a demo project, and this is where I would tak
 ### Known gaps
 
 - **API address from an environment variable** (`EXPO_PUBLIC_API_URL`) instead of editing code to run on Android
-- **Tests** for the services and the transaction context filters
 - **Distributable build** with EAS Build, producing an APK for direct download
 
 ## Author
