@@ -10,9 +10,10 @@ import { EditTransaction } from "./EditTransaction"
 
 interface Params {
     transaction: Transaction
+    closeActions: () => void
 }
 
-export const LeftAction: FC<Params> = ({ transaction }) => {
+export const LeftAction: FC<Params> = ({ transaction, closeActions }) => {
 
     const { openBottomSheet } = useBottomSheetContext()
 
@@ -21,6 +22,7 @@ export const LeftAction: FC<Params> = ({ transaction }) => {
             accessibilityRole="button"
             accessibilityLabel="Editar"
             onPress={() => {
+                closeActions()
                 openBottomSheet(<EditTransaction transaction={transaction}/>, 1)
             }}
         >
