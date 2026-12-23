@@ -80,6 +80,7 @@ describe("editar", () => {
         expect(api.requestsTo("PUT /transaction")[0].body).toEqual(
             { id: 1, description: "Padoca", value: 25.5, categoryId: 1, typeId: 2 }
         )
+        expect(await screen.findByText("Transação atualizada com sucesso")).toBeOnTheScreen()
     })
 
     it("tira o erro do campo assim que ele é preenchido", async () => {
