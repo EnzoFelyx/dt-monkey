@@ -3,7 +3,7 @@ import { useTransactionContext } from "@/context/transactions.context"
 import { colors } from "@/shared/colors"
 import { useErrorHandler } from "@/shared/hooks/useErrorHandler"
 import { MaterialIcons } from "@expo/vector-icons"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Text, TextInput, TouchableOpacity, View } from "react-native"
 import { TransactionsFilter } from "./TransactionsFilters"
 
@@ -29,7 +29,13 @@ export const FilterInput = () => {
         if (!searchText) setText("")
     }, [searchText])
 
+    // A primeira lista é buscada pela Home: aqui, só quando o texto muda
+    const lastSearchText = useRef(searchText)
+
     useEffect(() => {
+        if (searchText === lastSearchText.current) return
+        lastSearchText.current = searchText;
+
         (async () => {
             try {
                 await fetchTransactions()

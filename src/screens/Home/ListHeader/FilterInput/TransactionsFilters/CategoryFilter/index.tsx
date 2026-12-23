@@ -23,6 +23,9 @@ export const CategoryFilter: FC<FilterFieldProps> = ({ filters, onChange }) => {
                         className="flex-row items-center py-2"
                         key={`category-${id}`}
                         onPress={() => toggleCategory(id)}
+                        accessibilityRole="checkbox"
+                        accessibilityLabel={name}
+                        accessibilityState={{ checked: Boolean(filters.categoryIds[id]) }}
                     >
                         <Checkbox
                             onValueChange={() => toggleCategory(id)}

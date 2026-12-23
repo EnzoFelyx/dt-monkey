@@ -44,6 +44,14 @@ describe("lista", () => {
         expect(screen.getByText("2 Itens")).toBeOnTheScreen()
     })
 
+    it("busca a lista uma vez só ao abrir", async () => {
+        await renderApp(session)
+        await screen.findByText("Padaria")
+        await act(() => jest.advanceTimersByTimeAsync(1000))
+
+        expect(api.requestsTo(LIST)).toHaveLength(1)
+    })
+
     it("mostra nos cartões a data da última entrada e da última saída", async () => {
         await renderApp(session)
         await screen.findByText("Padaria")
@@ -133,6 +141,16 @@ describe("filtros", () => {
         expect(lastListParams()).not.toHaveProperty("typeId")
     })
 
+    it("diz ao leitor de tela quais filtros estão marcados", async () => {
+        const revenue = screen.getByRole("checkbox", { name: "Entrada" })
+        expect(revenue).not.toBeChecked()
+
+        await userEvent.press(revenue)
+
+        expect(revenue).toBeChecked()
+        expect(screen.getByRole("button", { name: "Limpar Filtros" })).toBeOnTheScreen()
+    })
+
     it("desmarca o tipo no segundo toque", async () => {
         await pressType("Entrada")
         await pressType("Entrada")
@@ -174,6 +192,7 @@ describe("nova transação", () => {
         await userEvent.press(screen.getByText("Registrar"))
 
         expect(await screen.findByText("Mercado")).toBeOnTheScreen()
+        expect(screen.getByText("Transação criada com sucesso")).toBeOnTheScreen()
         expect(api.requestsTo("POST /transaction")[0].body).toEqual(
             { description: "Mercado", value: 80, categoryId: 1, typeId: TransactionTypes.EXPENSE }
         )

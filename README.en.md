@@ -4,7 +4,7 @@ A React Native personal finance app with JWT authentication, combined filters, a
 
 [Português](README.md) · **English**
 
-![Expo](https://img.shields.io/badge/Expo-54-000020?logo=expo&logoColor=white)
+![Expo](https://img.shields.io/badge/Expo-58-000020?logo=expo&logoColor=white)
 ![React Native](https://img.shields.io/badge/React_Native-0.88-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
 ![NativeWind](https://img.shields.io/badge/NativeWind-4.2-38BDF8?logo=tailwindcss&logoColor=white)
@@ -49,7 +49,7 @@ Global state is split across four Context APIs, each with a single job: authenti
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/en/) 18 or higher
+- [Node.js](https://nodejs.org/en/) 22.13 or higher
 - [Yarn](https://yarnpkg.com/) or npm
 - [Android Studio](https://developer.android.com/studio) or [Xcode](https://developer.apple.com/xcode/) (iOS on macOS only)
 

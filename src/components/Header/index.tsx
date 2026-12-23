@@ -23,6 +23,8 @@ export const Header = () => {
                 <TouchableOpacity
                     className="flex-row items-center gap-2 mt-2"
                     onPress={handleLogout}
+                    accessibilityRole="button"
+                    accessibilityLabel="Sair da conta"
                 >
                     <MaterialIcons name="logout" color={colors.gray[700]} size={15} />
                     <Text className="text-gray-700 text-base">Sair da conta</Text>
@@ -32,6 +34,7 @@ export const Header = () => {
             <TouchableOpacity
                 className="bg-accent-brand w-[130px] items-center justify-center rounded-xl h-[50px]"
                 onPress={() => openBottomSheet(<NewTransaction />, 0)}
+                accessibilityRole="button"
             >
                 <Text className="text-white font-bold text-sm">Nova transação</Text>
             </TouchableOpacity>

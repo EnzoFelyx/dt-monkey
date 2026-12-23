@@ -17,6 +17,9 @@ export const TypeFilter: FC<FilterFieldProps> = ({ filters, onChange }) => {
 
             <TouchableOpacity
                 onPress={() => toggleType(TransactionTypes.REVENUE)}
+                accessibilityRole="checkbox"
+                accessibilityLabel="Entrada"
+                accessibilityState={{ checked: filters.typeId === TransactionTypes.REVENUE }}
                 className="flex-row items-center py-2"
             >
                 <Checkbox
@@ -29,6 +32,9 @@ export const TypeFilter: FC<FilterFieldProps> = ({ filters, onChange }) => {
 
             <TouchableOpacity
                 onPress={() => toggleType(TransactionTypes.EXPENSE)}
+                accessibilityRole="checkbox"
+                accessibilityLabel="Saída"
+                accessibilityState={{ checked: filters.typeId === TransactionTypes.EXPENSE }}
                 className="flex-row items-center py-2"
             >
                 <Checkbox

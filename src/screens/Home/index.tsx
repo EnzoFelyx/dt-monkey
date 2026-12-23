@@ -100,6 +100,7 @@ export const Home = () => {
                 className="bg-background-secondary"
                 data={transactions}
                 showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
                 keyExtractor={(item) => `transaction-${item.id}`}
                 renderItem={({ item }) => <TransactionCard transaction={item} />}
                 ListHeaderComponent={ListHeader}

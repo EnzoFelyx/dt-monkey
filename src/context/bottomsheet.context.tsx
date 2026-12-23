@@ -1,6 +1,6 @@
 import { createContext, FC, PropsWithChildren, useCallback, useContext, useRef, useState } from "react";
 import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import { TouchableWithoutFeedback, View } from "react-native";
+import { Keyboard, TouchableWithoutFeedback, View } from "react-native";
 import { colors } from "@/shared/colors";
 
 interface BottomSheetContextType {
@@ -20,6 +20,8 @@ export const BottomSheetProvider: FC<PropsWithChildren> = ({ children }) => {
     const [isOpen, setIsOpen] = useState(false)
 
     const openBottomSheet = useCallback((newContent: React.ReactNode, index: number) => {
+        // O teclado da busca cobriria os botões do painel
+        Keyboard.dismiss()
         setContent(newContent)
         setIndex(index)
         setIsOpen(true)
@@ -73,7 +75,7 @@ export const BottomSheetProvider: FC<PropsWithChildren> = ({ children }) => {
                     elevation: 9,
                 }}
             >
-                <BottomSheetScrollView>
+                <BottomSheetScrollView keyboardShouldPersistTaps="handled">
                     {content}
                 </BottomSheetScrollView>
             </BottomSheet>
