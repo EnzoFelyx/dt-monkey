@@ -26,18 +26,9 @@ export const Home = () => {
 
     const handleFetchCategories = async () => {
         try {
-            handleLoadings({
-                key: 'initial',
-                value: true
-            })
             await fetchCategories()
         } catch (error) {
             handleError(error, "Falha ao buscar as categorias")
-        } finally {
-            handleLoadings({
-                key: 'initial',
-                value: false
-            })
         }
     }
 
@@ -47,7 +38,7 @@ export const Home = () => {
                 key: 'initial',
                 value: true
             })
-            await fetchTransactions({ page: 1 })
+            await fetchTransactions()
         } catch (error) {
             handleError(error, "Não foi possível carregar transações")
         } finally {

@@ -1,10 +1,18 @@
 import { useTransactionContext } from "@/context/transactions.context"
 import Checkbox from "expo-checkbox"
+import { FC } from "react"
 import { Text, TouchableOpacity, View } from "react-native"
+import { FilterFieldProps } from "../types"
 
-export const CategoryFilter = () => {
+export const CategoryFilter: FC<FilterFieldProps> = ({ filters, onChange }) => {
 
-    const { categories, handleCategoryFilter, filters } = useTransactionContext()
+    const { categories } = useTransactionContext()
+
+    const toggleCategory = (categoryId: number) => {
+        onChange({
+            categoryIds: { ...filters.categoryIds, [categoryId]: !filters.categoryIds[categoryId] }
+        })
+    }
 
     return (
         <View className="mb-6">
@@ -14,10 +22,10 @@ export const CategoryFilter = () => {
                     <TouchableOpacity
                         className="flex-row items-center py-2"
                         key={`category-${id}`}
-                        onPress={() => handleCategoryFilter(id)}
+                        onPress={() => toggleCategory(id)}
                     >
                         <Checkbox
-                            onValueChange={() => handleCategoryFilter(id)}
+                            onValueChange={() => toggleCategory(id)}
                             value={Boolean(filters.categoryIds[id])}
                             className="mr-4"
                         />

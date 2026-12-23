@@ -14,9 +14,19 @@ export const TransactionCard: FC<TransactionCardProps> = ({ type, amount }) => {
     const iconData = ICONS[type]
     const cardData = CARD_DATA[type]
 
-    const { transactions, filters } = useTransactionContext()
+    const { transactions, filters, loadings } = useTransactionContext()
 
     const lastTransaction = transactions.find(({ type: TransactionTypes }) => TransactionTypes.id === type)
+
+    const getLastTransactionInfo = () => {
+        if (loadings.initial) return ""
+        if (!lastTransaction) return "Nenhuma transação registrada"
+
+        return format(
+            lastTransaction.createdAt, `'Última ${cardData.label.toLocaleLowerCase()} em' d 'de' MMMM`,
+            { locale: ptBR }
+        )
+    }
 
     const renderDateInfo = () => {
         if (type === "total") {
@@ -27,16 +37,9 @@ export const TransactionCard: FC<TransactionCardProps> = ({ type, amount }) => {
                     ) : "Todo período"
                 }
             </Text>
-        } else {
-            <Text className="text-gray-700">
-                {lastTransaction?.createdAt ?
-                    format(
-                        lastTransaction?.createdAt, `'Última ${cardData.label.toLocaleLowerCase()} em' d 'de' MMMM`,
-                        { locale: ptBR }
-                    ) : "Nenhuma transação registrada"
-                }
-            </Text>
         }
+
+        return <Text className="text-gray-700">{getLastTransactionInfo()}</Text>
     }
 
     return (

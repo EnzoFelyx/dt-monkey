@@ -1,21 +1,17 @@
 import { createTransaction } from "@/shared/interfaces/https/create-transaction"
-import { Filters, Pagination } from "@/shared/interfaces/https/get-transaction-resquet"
+import { Filters, GetTransactionParams, Pagination } from "@/shared/interfaces/https/get-transaction-resquet"
 import { TransactionCategory } from "@/shared/interfaces/https/transaction-category-response"
 import { updateTransaction } from "@/shared/interfaces/https/update-transaction"
 import { TotalTransaction } from "@/shared/interfaces/total-transaction"
 import { Transaction } from "@/shared/interfaces/transaction-request"
 import * as transactionService from "@/shared/services/dt-money/transaction.service"
-import { createContext, FC, PropsWithChildren, useCallback, useContext, useMemo, useState } from "react"
+import { createContext, FC, PropsWithChildren, useCallback, useContext, useMemo, useRef, useState } from "react"
 
-const filterInitialValues = {
+const filterInitialValues: Filters = {
     categoryIds: {},
     typeId: undefined,
     from: undefined,
     to: undefined
-}
-
-interface FetchTransactionParams {
-    page: number
 }
 
 interface Loadings {
@@ -29,18 +25,13 @@ interface HandleLoadingParams {
     value: boolean
 }
 
-interface HandleFiltersParams {
-    key: keyof Filters
-    value: Date | Boolean | number
-}
-
 export type TransactionContextType = {
     fetchCategories: () => Promise<void>
     categories: TransactionCategory[]
     createNewTransaction: (transaction: createTransaction) => Promise<void>
     updateTransaction: (transaction: updateTransaction) => Promise<void>
     deleteTransaction: (transactionId: number) => Promise<void>
-    fetchTransactions: (params: FetchTransactionParams) => Promise<void>
+    fetchTransactions: () => Promise<void>
     totalTransactions: TotalTransaction
     transactions: Transaction[]
     refreshTransaction: () => Promise<void>
@@ -51,10 +42,14 @@ export type TransactionContextType = {
     setSearchText: (text: string) => void
     searchText: string
     filters: Filters
-    handleFilters: (params: HandleFiltersParams) => void
-    handleCategoryFilter: (categoryId: number) => void
+    applyFilters: (filters: Filters) => Promise<void>
     resetFilter: () => Promise<void>
 }
+
+const getSelectedCategoryIds = (filters: Filters) =>
+    Object.entries(filters.categoryIds)
+        .filter(([, selected]) => selected)
+        .map(([categoryId]) => Number(categoryId))
 
 export const TransactionContext = createContext({} as TransactionContextType)
 
@@ -65,10 +60,11 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
 
     const [searchText, setSearchText] = useState("")
 
+    // Só os filtros já aplicados: a escolha em andamento fica no painel
     const [filters, setFilters] = useState<Filters>(filterInitialValues)
 
     const [loadings, setLoadings] = useState<Loadings>({
-        initial: false,
+        initial: true,
         refresh: false,
         loadMore: false
     })
@@ -86,11 +82,26 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
         totalPages: 0,
     })
 
-    const categoryIds = useMemo(
-        () => Object.entries(filters.categoryIds)
-            .filter(([key, value]) => value)
-            .map(([key]) => Number(key)),
-        [filters.categoryIds])
+    const categoryIds = useMemo(() => getSelectedCategoryIds(filters), [filters])
+
+    const lastListRequest = useRef(0)
+    const isReplacingList = useRef(false)
+
+    /** Busca a lista do início. Devolve null quando outro pedido mais novo já tomou o lugar deste. */
+    const requestList = useCallback(async (params: GetTransactionParams) => {
+        const request = ++lastListRequest.current
+        const isLatest = () => request === lastListRequest.current
+        isReplacingList.current = true
+        try {
+            const transactionsResponse = await transactionService.getTransactions(params)
+            return isLatest() ? transactionsResponse : null
+        } catch (error) {
+            if (isLatest()) throw error
+            return null
+        } finally {
+            if (isLatest()) isReplacingList.current = false
+        }
+    }, [])
 
     const handleLoadings = ({ key, value }: HandleLoadingParams) => setLoadings((prevValue) => ({ ...prevValue, [key]: value }))
 
@@ -98,13 +109,15 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
 
         const { page, perPage } = pagination
 
-        const transactionsResponse = await transactionService.getTransactions({
+        const transactionsResponse = await requestList({
             page: 1,
             perPage: page * perPage,
             searchText,
             ...filters,
             categoryIds
         })
+        if (!transactionsResponse) return
+
         setTransactions(transactionsResponse.data)
         setTotalTransactions(transactionsResponse.totalTransactions)
         setPagination({
@@ -114,7 +127,7 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
             totalPages: Math.ceil(transactionsResponse.totalRows / perPage),
             totalRows: transactionsResponse.totalRows
         })
-    }, [pagination, searchText, filters, categoryIds])
+    }, [pagination, searchText, filters, categoryIds, requestList])
 
     const fetchCategories = async () => {
         const categoriesResponse = await transactionService.getTransactionCategories()
@@ -136,66 +149,59 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
         await refreshTransaction()
     }
 
-    const fetchTransactions = useCallback(
-        async ({ page = 1 }: FetchTransactionParams) => {
-            const transactionsResponse = await transactionService.getTransactions({
-                page: page,
-                perPage: pagination.perPage,
-                searchText,
-                ...filters,
-                categoryIds
-            })
+    const fetchFirstPage = useCallback(async (params: Omit<GetTransactionParams, "page" | "perPage">) => {
+        const transactionsResponse = await requestList({ page: 1, perPage: pagination.perPage, ...params })
+        if (!transactionsResponse) return
 
-            if (page === 1) {
-                setTransactions(transactionsResponse.data)
-            }
-            else {
-                setTransactions((prevState) => [...prevState, ...transactionsResponse.data])
-            }
-            setTotalTransactions(transactionsResponse.totalTransactions)
-            setPagination({ ...pagination, page, totalRows: transactionsResponse.totalRows, totalPages: transactionsResponse.totalPages })
-        }, [pagination, searchText, filters, categoryIds])
+        setTransactions(transactionsResponse.data)
+        setTotalTransactions(transactionsResponse.totalTransactions)
+        setPagination((prevState) => ({
+            ...prevState,
+            page: 1,
+            totalRows: transactionsResponse.totalRows,
+            totalPages: transactionsResponse.totalPages
+        }))
+    }, [pagination.perPage, requestList])
+
+    const fetchTransactions = useCallback(
+        () => fetchFirstPage({ searchText, ...filters, categoryIds }),
+        [fetchFirstPage, searchText, filters, categoryIds])
 
     const loadMoreTransactions = useCallback(async () => {
-        if (pagination.page >= pagination.totalPages) return
-        await fetchTransactions({ page: pagination.page + 1 })
-    }, [pagination])
+        if (isReplacingList.current || pagination.page >= pagination.totalPages) return
 
-    const handleFilters = ({ key, value }: HandleFiltersParams) => {
-        setFilters((prev) => ({ ...prev, [key]: value }))
-    }
+        const currentList = lastListRequest.current
+        const page = pagination.page + 1
+        const transactionsResponse = await transactionService.getTransactions({
+            page,
+            perPage: pagination.perPage,
+            searchText,
+            ...filters,
+            categoryIds
+        })
+        // A lista mudou enquanto a página carregava, então esta página é da lista antiga
+        if (currentList !== lastListRequest.current) return
 
-    const handleCategoryFilter = (categoryId: number) => {
-        setFilters((prev) => ({
-            ...prev,
-            categoryIds: {
-                ...prev.categoryIds,
-                [categoryId]: !Boolean(prev.categoryIds[categoryId])
-            }
+        setTransactions((prevState) => [...prevState, ...transactionsResponse.data])
+        setTotalTransactions(transactionsResponse.totalTransactions)
+        setPagination((prevState) => ({
+            ...prevState,
+            page,
+            totalRows: transactionsResponse.totalRows,
+            totalPages: transactionsResponse.totalPages
         }))
-    }
+    }, [pagination, searchText, filters, categoryIds])
+
+    const applyFilters = useCallback(async (newFilters: Filters) => {
+        setFilters(newFilters)
+        await fetchFirstPage({ searchText, ...newFilters, categoryIds: getSelectedCategoryIds(newFilters) })
+    }, [fetchFirstPage, searchText])
 
     const resetFilter = useCallback(async () => {
         setFilters(filterInitialValues)
         setSearchText("")
-
-        const transactionsResponse = await transactionService.getTransactions({
-            page: 1,
-            perPage: pagination.perPage,
-            searchText: "",
-            categoryIds: []
-        })
-
-        setTransactions(transactionsResponse.data)
-        setTotalTransactions(transactionsResponse.totalTransactions)
-        setPagination({
-            ...pagination,
-            page: 1,
-            totalPages: transactionsResponse.totalPages,
-            totalRows: transactionsResponse.totalRows
-        })
-
-    }, [])
+        await fetchFirstPage({ searchText: "", categoryIds: [] })
+    }, [fetchFirstPage])
 
     return (
         <TransactionContext.Provider
@@ -216,8 +222,7 @@ export const TransactionContextProvide: FC<PropsWithChildren> = ({ children }) =
                 setSearchText,
                 searchText,
                 filters,
-                handleFilters,
-                handleCategoryFilter,
+                applyFilters,
                 resetFilter
             }}
         >
