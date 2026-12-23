@@ -11,6 +11,32 @@ beforeEach(async () => {
     api = createFakeApi()
 })
 
+describe("endereço da API", () => {
+    const loadBaseURL = (apiURL?: string) => {
+        const previous = process.env.EXPO_PUBLIC_API_URL
+        if (apiURL) process.env.EXPO_PUBLIC_API_URL = apiURL
+        else delete process.env.EXPO_PUBLIC_API_URL
+
+        let baseURL: string | undefined
+        jest.isolateModules(() => {
+            const module: typeof import("../dt-money") = require("../dt-money")
+            baseURL = module.dtMoneyAPI.defaults.baseURL
+        })
+
+        if (previous === undefined) delete process.env.EXPO_PUBLIC_API_URL
+        else process.env.EXPO_PUBLIC_API_URL = previous
+        return baseURL
+    }
+
+    it("usa o da variável de ambiente", () => {
+        expect(loadBaseURL("http://192.168.0.10:3001")).toBe("http://192.168.0.10:3001")
+    })
+
+    it("sem a variável, usa a própria máquina", () => {
+        expect(loadBaseURL()).toBe("http://localhost:3001")
+    })
+})
+
 it("envia o token da sessão salva", async () => {
     await AsyncStorage.setItem("dt-money-user", JSON.stringify(session))
     api.on("GET /transaction", () => [])
